@@ -514,6 +514,19 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
 .media .main>img,.media .small img,.mcard .thumb img,.mcard .photo img,.dish-media img,.gq .bg img,.pw .bg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:translate}
 /* hero: lapisan 132% turun 0.45x tinggi hero saat digulir */
 .hero .bg{inset:auto;left:0;right:0;top:-32%;height:132%;will-change:transform}
+
+/* ===== Lokasi: peta bersih bertema gelap, tanpa foto penghalang ===== */
+#lokasi .media{padding-bottom:48px}
+#lokasi .media .main{aspect-ratio:574/680}
+.map-wrap{overflow:hidden;background:#1a0709}
+.map-wrap iframe{filter:invert(.9) hue-rotate(180deg) sepia(.35) saturate(1.35) brightness(.92) contrast(.92);transform:scale(1.02);transition:filter .8s var(--e2)}
+.map-wrap:hover iframe{filter:invert(.9) hue-rotate(180deg) sepia(.2) saturate(1.2) brightness(1) contrast(.95)}
+.map-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(20,3,4,0) 55%,rgba(20,3,4,.55) 100%)}
+.map-frame{position:absolute;inset:14px;border:1px solid rgba(224,176,112,.45);pointer-events:none;z-index:2}
+.map-wrap .pin{left:28px;bottom:28px;z-index:3;text-decoration:none;color:inherit;transition:background .4s,border-color .4s}
+.map-wrap .pin:hover{background:rgba(42,10,14,.96);border-color:rgba(224,176,112,.6)}
+.map-wrap .pin-go{margin-left:6px;color:var(--gold);font-size:14px;transition:transform .4s var(--e2)}
+.map-wrap .pin:hover .pin-go{transform:translate(2px,-2px)}
 </style>
 </head>
 <body class="is-loading">
@@ -607,7 +620,6 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
     <svg class="sun ap" style="--y:20px" viewBox="0 0 130 65" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 64.5h130"/><path d="M38 64.5a27 27 0 0 1 54 0"/><path d="M46 64.5a19 19 0 0 1 38 0" stroke-opacity=".6"/><g stroke-opacity=".85"><path d="M65 30V4"/><path d="M65 30 56.2 5.5"/><path d="M65 30 73.8 5.5"/><path d="M65 30 48 9.6"/><path d="M65 30 82 9.6"/><path d="M65 30 40.7 16"/><path d="M65 30 89.3 16"/><path d="M65 30 35.2 24.3"/><path d="M65 30 94.8 24.3"/><path d="M65 30 31.6 33.5"/><path d="M65 30 98.4 33.5"/></g><circle cx="65" cy="2" r="1.4" fill="currentColor"/></svg>
     <p class="lead-xl rows" data-rows>Selamat datang di Geprek Asyir, tempat ayam krispi digeprek hangat-hangat di atas cobek, bertemu nasi pulen dan sambal yang diulek setiap pagi. Di sudut Al Hay Al Asher, kami menyajikan rasa kampung halaman untuk setiap sahabat geprek yang merantau jauh dari rumah.</p>
     <div class="divider"><span class="ln"><i></i></span><span class="diamond"></span><span class="ln"><i></i></span></div>
-    <figure class="ph ap" style="--y:60px"><img src="img/esteh.jpg" alt="Es teh manis"></figure>
   </section>
 
   <!-- CONCEPT -->
@@ -811,8 +823,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
       </div>
       <div class="media">
         <div class="pp"><div class="lattice"></div></div>
-        <div class="main"><div class="map-wrap"><iframe title="Peta lokasi Ayam Geprek Asyir" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=30.0472577,31.3724827&z=17&hl=id&output=embed"></iframe><div class="pin"><img src="Logo.png" alt=""><div><div class="eyebrow">Ayam Geprek Asyir</div><div style="font-size:13px;color:var(--cream-82);margin-top:4px">Restoran Jawa · ★ 5,0</div></div></div></div><span class="cover"></span></div>
-        <div class="small"><img src="img/esjeruk.jpg" alt="Es jeruk"><span class="cover"></span></div>
+        <div class="main"><div class="map-wrap"><iframe title="Peta lokasi Ayam Geprek Asyir" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=30.0472577,31.3724827&z=17&hl=id&output=embed"></iframe><a class="pin" href="https://maps.app.goo.gl/i1fLJUco5KJK2BQz5" target="_blank" rel="noopener"><img src="Logo.png" alt=""><div><div class="eyebrow">Ayam Geprek Asyir</div><div style="font-size:13px;color:var(--cream-82);margin-top:4px">Restoran Jawa · ★ 5,0</div></div><span class="pin-go" aria-hidden="true">↗</span></a><span class="map-frame" aria-hidden="true"></span></div><span class="cover"></span></div>
       </div>
     </div>
   </section>
