@@ -329,6 +329,7 @@ body.go .status{opacity:1}
 .tab-btn.tab-pill-active{color:var(--gold)}
 .tab-btn::after{content:"";position:absolute;left:26px;right:26px;bottom:14px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .6s var(--e2)}
 .tab-btn.tab-pill-active::after{transform:scaleX(1)}
+.addon-line{font-size:15px;color:var(--cream-82);text-align:center}.addon-line span{color:var(--gold);font-size:11px;letter-spacing:.2em}
 .swipe-hint{font-size:9px;opacity:.55}
 @media (min-width:640px){.swipe-hint{display:none}}
 #menu-container{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1376px;margin:0 auto;position:relative}
@@ -621,7 +622,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
       <div class="text" data-par="30">
         <div class="eyebrow eyebrow-line">Racikan Kami</div>
         <h2 class="heading ap"><span class="script">Istimewa</span><span class="title">Klasik, Diberi Kejutan.</span></h2>
-        <p class="lead rows" data-rows>Dari resep geprek klasik lahir menu spesial kami: saos lava Fire Chicken yang membara, keju Richeese yang creamy, mozarella yang mulur meleleh, dan Tiga Sambal untuk yang tak bisa memilih. Pilih geprek atau krispi, pilih bagian ayamnya, sisanya serahkan pada kami.</p>
+        <p class="lead rows" data-rows>Dari resep geprek klasik lahir menu spesial kami: saos lava Fire Chicken yang membara, keju Richeese yang creamy, mozarella yang mulur meleleh, Tiga Sambal untuk yang tak bisa memilih, dan porsi Rubu’ seperempat ayam untuk yang lapar betul. Pilih geprek atau krispi, pilih bagian ayamnya, sisanya serahkan pada kami.</p>
         <a href="#pesan" class="btn ap" style="--y:20px"><span class="fill"></span><span class="roll" data-roll>Pesan Sekarang</span></a>
       </div>
       <div class="media">
@@ -698,6 +699,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         <button onclick="filterCategory('combo', this)" data-cat="combo" class="tab-btn">Geprek Combo</button>
         <button onclick="filterCategory('drink', this)" data-cat="drink" class="tab-btn">Minuman</button>
       </div>
+      <p class="addon-line">Tambahan: Nasi 15 · Sambal 10 · Salad 15 · Saos Lava 10 · Saos Richeese 15 <span>L.E</span></p>
       <p class="eyebrow swipe-hint">Geser kartu menu untuk pindah kategori</p>
     </div>
     <div id="menu-container"></div>
@@ -777,7 +779,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         <div class="eyebrow eyebrow-line">Lokasi</div>
         <h2 class="heading ap"><span class="script">Mampir Yuk</span><span class="title">Kunjungi Kami</span></h2>
         <div class="grid-form ap" style="--y:24px">
-          <div class="cell full"><span class="eyebrow">Alamat</span><div class="v"><span>Al Hay Al Asher, Nasr City<br><small>Cairo Governorate 11765, Mesir</small></span><span class="ar">عمارة 21 مساكن، اطلس</span></div></div>
+          <div class="cell full"><span class="eyebrow">Alamat</span><div class="v"><span>Imarah 21, Masakin Atlas, Hay Asyir<br><small>Nasr City, Cairo Governorate 11765, Mesir</small></span><span class="ar">عمارة 21 مساكن، اطلس</span></div></div>
           <div class="cell"><span class="eyebrow">Jam Buka</span><div class="hours-mini" id="hours-mini"></div></div>
           <div class="cell"><span class="eyebrow">Status</span><div class="v"><span class="eyebrow status" data-open-status style="position:static;opacity:1;font-size:10px">…</span></div><span class="eyebrow" style="display:block;margin-top:22px;font-size:10px">Plus Code</span><div class="v"><span>29WC+WX Nasr City</span></div></div>
           <div class="cell"><span class="eyebrow">Telepon</span><div class="v"><a href="tel:+201508354517">015 0835 4517</a></div></div>
@@ -818,7 +820,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
       </div>
       <div>
         <span class="eyebrow lbl">Kunjungi</span>
-        <div class="val">Al Hay Al Asher, Nasr City<br>Kairo 11765, Mesir</div>
+        <div class="val">Imarah 21, Masakin Atlas<br>Hay Asyir, Nasr City<br>Kairo 11765, Mesir</div>
         <span class="rule"></span>
         <span class="sub">Jam Buka</span>
         <div class="hl">Setiap hari: <span data-hours>—</span><br><span style="font-size:14px;opacity:.6">waktu Kairo</span></div>
@@ -957,6 +959,8 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
             { id: 's2', category: 'special', name: 'Ayam Geprek/Krispi Richeese', desc: 'Saus keju gurih creamy lezat memanjakan lidah.', badge: 'Rekomendasi', icon: img('richeese-chicken.jpg'), hasOptions: true, options: nasi(95, 85), portions: 1 },
             { id: 's3', category: 'special', name: 'Ayam Geprek/Krispi 3 Sambal', desc: 'Sensasi 3 rasa sambal dalam satu porsi. Pilih 3 sambal sesuai selera.', badge: 'Best Combination', icon: img('3sambal-chicken.jpg'), hasOptions: false, price: 85, nasiPrice: [95, 85], sambalSlots: 3, portions: 1 },
             { id: 's4', category: 'special', name: 'Ayam Geprek/Krispi Mozarella', desc: 'Keju mozarella mulur meleleh di atas ayam geprek.', badge: 'Cheese Melt', icon: img('moza-chicken.jpg'), hasOptions: true, options: nasi(95, 85), portions: 1 },
+            { id: 's5', category: 'special', name: 'Ayam Geprek/Krispi Size Rubu’', desc: 'Porsi seperempat ayam utuh, digeprek atau krispi, lengkap dengan sambal.', badge: 'New Menu', icon: img('rubu-chicken.jpg'), hasOptions: true, options: nasi(120, 110), portions: 1, noPart: true },
+            { id: 's6', category: 'special', name: 'Paket Rubu’', desc: 'Seperempat ayam dalam dua pilihan: Fire 1/4 Chicken dengan saos lava, atau Rubu’ 3 Sambal.', badge: 'Paket Baru', icon: img('paket-rubu.jpg'), hasOptions: true, options: [{ label: 'Fire 1/4 Chicken · Dengan Nasi', price: 130, icon: '🔥' }, { label: 'Fire 1/4 Chicken · Tanpa Nasi', price: 120, icon: '🔥' }, { label: 'Rubu’ 3 Sambal · Dengan Nasi', price: 130, icon: '🌶️' }, { label: 'Rubu’ 3 Sambal · Tanpa Nasi', price: 120, icon: '🌶️' }], portions: 1, noPart: true },
 
             // GEPREK COMBO
             { id: 'c1', category: 'combo', name: 'Combo Jayyid', desc: 'Paket Hemat: 5 Ayam + 5 Nasi + 5 Sambal', badge: 'Hemat Rame-Rame', icon: img('jayyid.jpg'), hasOptions: false, price: 380, portions: 5, sambalPick: true },
@@ -967,7 +971,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
             // Menu habis? Tambahkan  soldOut: true  pada item mana pun.
             { id: 'a1', category: 'addon', name: 'Extra Nasi', desc: 'Tambahan satu porsi nasi putih.', badge: 'Tambahan', icon: '🍚', hasOptions: false, price: 15 },
             { id: 'a2', category: 'addon', name: 'Extra Sambal', desc: 'Tambahan sambal pilihanmu.', badge: 'Tambahan', icon: '🌶️', hasOptions: true, options: [{ label: 'Manis', price: 10, icon: '🍯' }, { label: 'Merah', price: 10, icon: '🌶️' }, { label: 'Hijau', price: 10, icon: '🥬' }] },
-            { id: 'a3', category: 'addon', name: 'Saos Keju', desc: 'Tambahan saos keju gurih creamy.', badge: 'Tambahan', icon: '🧀', hasOptions: false, price: 15 },
+            { id: 'a3', category: 'addon', name: 'Saos Richeese', desc: 'Tambahan saos richeese gurih creamy.', badge: 'Tambahan', icon: '🧀', hasOptions: false, price: 15 },
             { id: 'a4', category: 'addon', name: 'Salad', desc: 'Salad segar pelengkap ayam geprek.', badge: 'Tambahan', icon: '🥗', hasOptions: false, price: 15 },
             { id: 'a5', category: 'addon', name: 'Saos Lava', desc: 'Tambahan saos lava pedas juara.', badge: 'Tambahan', icon: '🌋', hasOptions: false, price: 10 },
 
@@ -979,7 +983,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
             { id: 'd5', category: 'drink', name: 'Lemon Tea', desc: 'Perpaduan sempurna racikan teh & kesegaran lemon.', badge: 'Rekomendasi', icon: img('lemontea.jpg'), hasOptions: true, options: suhu(25) },
             { id: 'd6', category: 'drink', name: 'Sirup Lemon', desc: 'Olahan sirup lemon legit dan manis asam khas.', badge: 'Manis Asam', icon: img('siruplemon.jpg'), hasOptions: true, options: suhu(25) },
             { id: 'd7', category: 'drink', name: 'Teh Susu', desc: 'Seduhan teh kental dengan campuran susu creamy manis.', badge: 'Creamy', icon: img('tehsusu.jpg'), hasOptions: true, options: suhu(25) },
-            { id: 'd8', category: 'drink', name: 'Susu', desc: 'Susu murni lezat penambah energi.', badge: 'Sehat', icon: '🥛', hasOptions: true, options: suhu(25) },
+            { id: 'd8', category: 'drink', name: 'Susu', desc: 'Susu murni lezat penambah energi.', badge: 'Sehat', icon: img('susu.jpg'), hasOptions: true, options: suhu(25) },
             { id: 'd9', category: 'drink', name: 'Bandung', desc: 'Minuman khas sirup rosella susu manis nan harum.', badge: 'Khas Bandung', icon: img('bandung.jpg'), hasOptions: true, options: suhu(30) },
             { id: 'd10', category: 'drink', name: 'Kopi', desc: 'Seduhan kopi nikmat penghilang kantuk.', badge: 'Kopi Hitam', icon: img('eskopi.jpg'), hasOptions: true, options: suhu(35) },
             { id: 'd11', category: 'drink', name: 'Kukubima', desc: 'Minuman energi pembakar semangat seharian.', badge: 'Energy Drink', icon: img('kubim.jpg'), hasOptions: false, price: 35 },
@@ -1116,7 +1120,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         function sumOf(o) { return Object.values(o).reduce((a, b) => a + b, 0); }
         function zeroCounts(keys) { return Object.fromEntries(keys.map(k => [k, 0])); }
         function hasStyle(item) { return item.name.includes('Geprek/Krispi'); }
-        function hasPart(item) { return (item.portions || 0) > 0; }
+        function hasPart(item) { return (item.portions || 0) > 0 && !item.noPart; }
         function sambalSlotsOf(item) { return item.sambalPick ? item.portions : item.sambalSlots; }
 
         function styleToggleHtml() {
@@ -1911,7 +1915,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
   let rsT; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(doSplit, 200); });
 
   /* ---------- Marquee ---------- */
-  const items = ['Basic Menu', 'Special Menu', 'Geprek Combo', 'Sambal Manis', 'Sambal Merah', 'Sambal Hijau', 'Fire Chicken', 'Richeese', 'Mozarella', 'Minuman'];
+  const items = ['Basic Menu', 'Special Menu', 'Size Rubu’', 'Paket Rubu’', 'Geprek Combo', 'Sambal Manis', 'Sambal Merah', 'Sambal Hijau', 'Fire Chicken', 'Richeese', 'Mozarella', 'Minuman'];
   const seq = items.map(t => `${t}<svg class="st"><use href="#spark"/></svg>`).join('');
   const ticker = $('#ticker');
   ticker.innerHTML = `<span>${seq}</span><span>${seq}</span><span>${seq}</span>`;
