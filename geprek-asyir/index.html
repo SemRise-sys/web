@@ -527,6 +527,50 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
 .map-wrap .pin:hover{background:rgba(42,10,14,.96);border-color:rgba(224,176,112,.6)}
 .map-wrap .pin-go{margin-left:6px;color:var(--gold);font-size:14px;transition:transform .4s var(--e2)}
 .map-wrap .pin:hover .pin-go{transform:translate(2px,-2px)}
+
+/* ===== Jam buka & status: pill yang jelas terbaca ===== */
+.status{gap:12px;padding:10px 18px 10px 16px;border:1px solid rgba(224,176,112,.38);border-radius:999px;background:rgba(20,3,4,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.2em;line-height:1;color:var(--cream);white-space:nowrap}
+.status::before{width:8px;height:8px;flex:none}
+.status b{font-weight:600;letter-spacing:.26em;font-size:12px}
+.status .st-sep{width:1px;height:12px;background:rgba(224,176,112,.4)}
+.status.is-open{border-color:rgba(155,212,143,.45)}
+.status.is-open b{color:#b9e6ad}
+.status.is-closed{border-color:rgba(217,112,92,.45)}
+.status.is-closed b{color:#f29a85}
+.hero .status{left:64px;right:auto;bottom:76px}
+.hero .addr{bottom:36px}
+.reserve .status{position:static;opacity:1;margin-top:10px;display:inline-flex}
+.hours-mini{display:block;margin-top:12px}
+.hours-mini .hm-time{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-size:34px;line-height:1;letter-spacing:-.01em;color:var(--gold-2)}
+.hours-mini .hm-time{align-items:center}.hours-mini .hm-dash{display:inline-block;width:18px;height:1px;background:rgba(224,176,112,.7);flex:none}
+.hours-mini .hm-sub{display:block;margin-top:10px;font-size:13px;color:var(--cream-82);opacity:.75}
+@media (max-width:809px){
+  .hero .status{left:20px;bottom:118px;padding:9px 14px 9px 12px;font-size:10px}
+  .hero .addr{left:20px;bottom:86px}
+  .hero .bg{top:0;height:100%;transform:none!important}
+  .hours-mini .hm-time{font-size:28px}
+}
+
+/* ===== Perbaikan detail ===== */
+.status[data-open-status]{display:inline-flex!important;align-items:center}
+.status .st-sep{display:inline-block!important;flex:none}
+.status>b,.status>span:not(.st-sep){display:inline!important;white-space:nowrap}
+.reserve .grid-form .status{padding:8px 14px 8px 12px;gap:10px;font-size:10px}
+.reserve .grid-form .status b{font-size:11px}
+.gq .shade{background:radial-gradient(70% 60% at 50% 50%,rgba(20,3,4,.86) 0%,rgba(20,3,4,.7) 60%,rgba(20,3,4,.6) 100%)}
+.gq blockquote,.gq .qs,.gq .by{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.pw .sh{background:linear-gradient(rgba(20,3,4,.25),rgba(20,3,4,.55))}
+@media (min-width:1101px){
+  #menu-container{grid-template-columns:repeat(6,1fr)}
+  #menu-container>.dish{grid-column:span 2}
+  #menu-container>.dish:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+  #menu-container>.dish:nth-child(3n+1):last-child{grid-column:3/span 2}
+}
+
+@media (max-width:809px){
+  .intro .sparkle:nth-of-type(1){left:22px!important;top:96px!important;width:18px!important;height:18px!important}
+  .intro .sparkle:nth-of-type(2){right:26px!important;top:150px!important}
+}
 </style>
 </head>
 <body class="is-loading">
@@ -792,7 +836,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
       <div class="media">
         <div class="pp"><div class="lattice"></div></div>
         <div class="main"><img src="img/mumtaz.jpg" alt="Combo Mumtazz"><span class="cover"></span></div>
-        <div class="small"><img src="img/kopisusu.jpg" alt="Kopi susu"><span class="cover"></span></div>
+        <div class="small"><img src="img/paket-rubu.jpg" alt="Paket Rubu’"><span class="cover"></span></div>
       </div>
       <div class="body">
         <div class="eyebrow eyebrow-line">Tausil</div>
@@ -814,7 +858,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         <div class="grid-form ap" style="--y:24px">
           <div class="cell full"><span class="eyebrow">Alamat</span><div class="v"><span>Imarah 21, Masakin Atlas, Hay Asyir<br><small>Nasr City, Cairo Governorate 11765, Mesir</small></span><span class="ar">عمارة 21 مساكن، اطلس</span></div></div>
           <div class="cell"><span class="eyebrow">Jam Buka</span><div class="hours-mini" id="hours-mini"></div></div>
-          <div class="cell"><span class="eyebrow">Status</span><div class="v"><span class="eyebrow status" data-open-status style="position:static;opacity:1;font-size:10px">…</span></div><span class="eyebrow" style="display:block;margin-top:22px;font-size:10px">Plus Code</span><div class="v"><span>29WC+WX Nasr City</span></div></div>
+          <div class="cell"><span class="eyebrow">Status</span><div class="v"><span class="eyebrow status" data-open-status>…</span></div><span class="eyebrow" style="display:block;margin-top:22px;font-size:10px">Plus Code</span><div class="v"><span>29WC+WX Nasr City</span></div></div>
           <div class="cell"><span class="eyebrow">Telepon</span><div class="v"><a href="tel:+201508354517">015 0835 4517</a></div></div>
           <div class="cell"><span class="eyebrow">Google</span><div class="v"><span>Rating</span><b>5,0 ★</b></div></div>
           <div class="cell full" style="padding:0;border-bottom:0"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=30.0472577,31.3724827" target="_blank" rel="noopener"><span class="fill"></span><span class="roll" data-roll>Petunjuk Rute</span></a></div>
@@ -1836,13 +1880,15 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         function updateOpenStatus() {
             const open = isOpen();
             const buka = `${String(BUKA_JAM).padStart(2, '0')}:00`, tutup = `${TUTUP_JAM}:00`;
-            const statusText = open ? `Buka sekarang · sampai ${tutup}` : `Tutup · buka lagi jam ${buka}`;
+            const sb = buka.replace(':', '.'), st = tutup.replace(':', '.');
+            const statusHTML = open ? `<b>Buka</b><span class="st-sep"></span><span>Sampai ${st}</span>` : `<b>Tutup</b><span class="st-sep"></span><span>Buka lagi ${sb}</span>`;
             document.querySelectorAll('[data-open-status]').forEach(el => {
-                el.innerText = statusText;
+                el.innerHTML = statusHTML;
+                el.setAttribute('aria-label', open ? `Buka sekarang, sampai ${st} waktu Kairo` : `Sedang tutup, buka lagi ${sb} waktu Kairo`);
                 el.classList.toggle('is-open', open);
                 el.classList.toggle('is-closed', !open);
             });
-            document.querySelectorAll('[data-hours]').forEach(el => el.innerText = `${buka} – ${tutup}`);
+            document.querySelectorAll('[data-hours]').forEach(el => el.innerText = `${buka.replace(':', '.')} – ${tutup.replace(':', '.')}`);
             const btn = document.getElementById('btn-checkout');
             btn.disabled = !open;
             btn.classList.toggle('opacity-60', !open);
@@ -1998,7 +2044,8 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
   const wk = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short' }).format(new Date());
   const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wk);
   const hh = n => String(n).padStart(2, '0') + ':00';
-  $('#hours-mini').innerHTML = `<span>Setiap hari</span><span class="today">${hh(BUKA_JAM)} – ${hh(TUTUP_JAM)}</span><span style="opacity:.55;font-size:13px">Hari ini (${days[today]})</span><span style="opacity:.55;font-size:13px">waktu Kairo</span>`;
+  const hd = n => String(n).padStart(2, '0') + '.00';
+  $('#hours-mini').innerHTML = `<span class="hm-time">${hd(BUKA_JAM)}<span class="hm-dash" aria-label="sampai"></span>${hd(TUTUP_JAM)}</span><span class="hm-sub">Setiap hari · waktu Kairo</span>`;
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
@@ -2150,7 +2197,7 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
         const t = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
         it.im.style.translate = '0 ' + (r.height * (-0.08 + 0.16 * t)).toFixed(1) + 'px';
       });
-      if (hero && heroBox) {
+      if (hero && heroBox && !matchMedia('(pointer: coarse), (max-width: 809.98px)').matches) {
         const y = scrollY, a = heroBox.offsetHeight, s = 0.45 * a;
         const v = (Math.min(y, a + s) * s / (a + s)).toFixed(2);
         if (hero.__v !== v) { hero.__v = v; hero.style.transform = `translate3d(0,${v}px,0)`; }
