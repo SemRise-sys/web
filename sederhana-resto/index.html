@@ -6,7 +6,7 @@
 <title>Sederhana Resto · Masakan Padang Rumahan di Gamaliya, Kairo | Rendang & Ayam Bakar</title>
 <meta name="description" content="Sederhana Resto, masakan Padang rumahan di Gamaliya, Kairo. Paket Rendang Daging 100 LE, Ayam Rendang 90 LE, Ayam Bakar 90 LE, lengkap nasi, sambal ijo dan lalapan. Gratis antar se-Gamaliya, 06.00–14.00. Pesan via WhatsApp.">
 <meta name="keywords" content="rendang kairo, masakan padang kairo, makanan indonesia kairo, ayam bakar kairo, catering mahasiswa al azhar, gamaliya, sederhana resto">
-<meta name="theme-color" content="#5b1416">
+<meta name="theme-color" content="#0e0806">
 <link rel="canonical" href="https://semrise-sys.github.io/web/sederhana-resto/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
@@ -66,406 +66,792 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="rendang-daging.jpg">
 
 <style>
 :root{
-  --paper:#f6ecd9; --paper-2:#efe0c3; --paper-3:#e8d4ae;
-  --maroon:#5b1416; --maroon-2:#3f0c0e; --ink:#2a0a0b;
-  --gold:#b8862f; --gold-2:#d9a94f; --gold-soft:rgba(184,134,47,.35);
-  --text:#3b2418; --muted:#7a5a45; --green:#1f8a4c;
-  --display:'Cinzel',Georgia,serif; --accent:'Cormorant Garamond',Georgia,serif; --body:'Lora',Georgia,serif;
-  --r:18px; --max:1160px; --pad:clamp(20px,4vw,40px);
-  --e:cubic-bezier(.22,1,.36,1);
+  --ink:#0e0806; --ink-2:#170e0b; --ink-3:#22150f;
+  --maroon:#6e1b1d; --maroon-d:#3d0c0e;
+  --gold:#c9a052; --gold-l:#ebcf8c; --gold-d:#8a6a2c;
+  --cream:#f4ead6; --paper:#efe3c8;
+  --muted:rgba(244,234,214,.62); --line:rgba(201,160,82,.22);
+  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:22px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--paper);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--maroon);color:var(--paper)}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.02em}
+em{font-style:italic;color:var(--gold-l)}
+.h2{font-size:clamp(40px,6.4vw,92px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
 
-/* motif songket: belah ketupat emas tipis */
-.songket{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b8862f' stroke-opacity='.22'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E")}
-.songket-dark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d9a94f' stroke-opacity='.14'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}
 
-/* ============ NAV ============ */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
-.nav.solid{background:rgba(246,236,217,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--gold-soft)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:40px;height:40px;border-radius:10px}
-.brand b{font-family:var(--display);font-size:18px;letter-spacing:.14em;color:var(--maroon)}
-.brand small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;letter-spacing:.06em}
-.nav ul a{color:var(--text);opacity:.85}.nav ul a:hover{opacity:1;color:var(--maroon)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 24px;font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:.02em;transition:transform .25s var(--e),box-shadow .25s,background .25s;cursor:pointer;border:0}
-.btn:hover{transform:translateY(-2px)}
-.btn svg{width:19px;height:19px;flex:none}
-.btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 22px -10px rgba(31,138,76,.8)}
-.btn-wa:hover{background:#18763f}
-.btn-ghost{border:1.5px solid var(--maroon);color:var(--maroon);background:transparent}
-.btn-ghost:hover{background:var(--maroon);color:var(--paper)}
-.btn-sm{padding:9px 18px;font-size:14px}
-@media (max-width:860px){.nav ul{display:none}}
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);transition:opacity .6s,visibility .6s}
+html.loaded #loader{opacity:0;visibility:hidden}
+.ld-in{text-align:center}
+.ld-in img{width:84px;height:84px;margin:0 auto 22px;border-radius:20px}
+.ld-name{font:300 clamp(34px,6vw,64px)/1 var(--serif);letter-spacing:.12em}
+.ld-sub{margin-top:14px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.ld-count{position:absolute;right:32px;bottom:24px;font:300 clamp(64px,12vw,160px)/1 var(--serif);color:var(--gold)}
+.ld-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
 
-/* ============ HERO ============ */
-.hero{position:relative;padding:128px 0 84px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.9}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.gonjong{width:150px;height:auto;color:var(--gold);margin-bottom:18px}
-.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
-h1{font-family:var(--display);font-weight:700;color:var(--maroon);font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:.04em;margin:14px 0 8px}
-.tagline{font-family:var(--accent);font-style:italic;font-size:clamp(24px,3vw,34px);color:var(--muted);line-height:1.2}
-.hero p.lead{margin:22px 0 30px;max-width:520px;font-size:18px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--paper-2);border:1px solid var(--gold-soft);font-size:13.5px}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
-.hero-art{position:relative;aspect-ratio:1/1}
-.plate{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -28px rgba(42,10,11,.55),0 0 0 8px var(--paper),0 0 0 9px var(--gold-soft)}
-.plate img{width:100%;height:100%;object-fit:cover}
-.plate.p1{width:72%;aspect-ratio:1;left:4%;top:2%}
-.plate.p2{width:44%;aspect-ratio:1;right:0;bottom:4%}
-.stamp{position:absolute;left:0;bottom:8%;background:var(--maroon);color:var(--paper);border-radius:50%;width:124px;height:124px;display:grid;place-content:center;text-align:center;box-shadow:0 14px 30px -14px rgba(42,10,11,.7);transform:rotate(-10deg)}
-.stamp b{font-family:var(--display);font-size:30px;line-height:1;color:var(--gold-2)}
-.stamp span{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-@media (max-width:900px){.hero{padding-top:104px}.hero .wrap{grid-template-columns:1fr;gap:40px}.hero-art{max-width:460px;margin:0 auto;width:100%}}
+/* cursor */
+.cursor,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.cursor{width:7px;height:7px;background:var(--gold)}
+.cursor-ring{width:42px;height:42px;border:1px solid rgba(235,207,140,.55);display:none;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),background .4s,border-color .4s}
+.cursor-ring span{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .3s}
+.cursor-ring.is-big{width:104px;height:104px;background:var(--gold);border-color:var(--gold)}
+.cursor-ring.is-big span{opacity:1}
+.cursor-ring.is-link{width:64px;height:64px;border-color:var(--gold)}
+@media (pointer:fine){.has-cursor .cursor{display:block}.has-cursor .cursor-ring{display:grid}}
 
-/* ============ STRIP ============ */
-.strip{background:var(--maroon);color:var(--paper);overflow:hidden;border-block:3px solid var(--gold)}
-.strip .track{display:flex;gap:46px;white-space:nowrap;padding:14px 0;animation:marq 32s linear infinite;width:max-content;font-family:var(--display);letter-spacing:.18em;font-size:14px}
-.strip .track span::after{content:"◆";margin-left:46px;color:var(--gold-2);font-size:10px;vertical-align:middle}
-@keyframes marq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:100;transition:transform .5s var(--ease),background .4s,backdrop-filter .4s}
+.hdr.is-hidden{transform:translateY(-110%)}
+.hdr.is-solid{background:rgba(14,8,6,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px;font:500 19px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand small{display:block;font:600 9.5px/1 var(--sans);letter-spacing:.3em;color:var(--gold);margin-top:6px}
+.nav{display:flex;gap:34px;font-size:14px;font-weight:500}
+.nav a{position:relative;opacity:.82;transition:opacity .3s}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr-cta{display:flex;align-items:center;gap:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer;place-items:center}
+.burger i{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .4s var(--ease)}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.menu-open .burger i{background:transparent}
+.menu-open .burger i::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:99;background:var(--maroon-d);display:flex;flex-direction:column;justify-content:center;padding:100px 28px 40px;clip-path:circle(0% at calc(100% - 47px) 39px);transition:clip-path .8s var(--ease);visibility:hidden}
+.menu-open .mnav{clip-path:circle(150% at calc(100% - 47px) 39px);visibility:visible}
+.mnav a{font:300 clamp(40px,11vw,64px)/1.15 var(--serif);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mnav a small{font:500 12px var(--sans);color:var(--gold);letter-spacing:.2em}
+.mnav p{margin-top:28px;color:var(--muted);font-size:14px}
 
-/* ============ SECTION HEAD ============ */
-section{position:relative}
-.sec{padding:96px 0}
-.head{text-align:center;max-width:640px;margin:0 auto 52px}
-.head h2{font-family:var(--display);color:var(--maroon);font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:.05em;margin:10px 0 14px}
-.head p{color:var(--muted)}
-.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold)}
-.orn::before,.orn::after{content:"";height:1px;width:60px;background:currentColor;opacity:.6}
+/* buttons */
+.btn{--bg:var(--gold);display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font:600 14.5px/1 var(--sans);letter-spacing:.02em;position:relative;overflow:hidden;isolation:isolate;white-space:nowrap;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold::before,.btn-line::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease)}
+.btn-gold:hover::before,.btn-line:hover::before{transform:none}
+.btn-line{border:1px solid rgba(244,234,214,.35);color:var(--cream);transition:color .5s}
+.btn-line:hover{color:var(--ink)}
+.btn-sm{height:44px;padding:0 20px;font-size:13.5px}
+.btn .lbl{display:inline-block;position:relative;overflow:hidden}
+.btn .lbl span{display:block;transition:transform .5s var(--ease)}
+.btn .lbl span+span{position:absolute;top:100%;left:0}
+.btn:hover .lbl span{transform:translateY(-100%)}
 
-/* ============ MENU ============ */
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.card{background:#fffaf0;border:1px solid var(--gold-soft);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -30px rgba(42,10,11,.5);transition:transform .4s var(--e),box-shadow .4s}
-.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(42,10,11,.6)}
-.card figure{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper-3)}
-.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
-.card:hover figure img{transform:scale(1.05)}
-.tag{position:absolute;top:14px;left:14px;background:var(--maroon);color:var(--paper);font-family:var(--display);font-size:12px;letter-spacing:.16em;padding:6px 12px;border-radius:999px}
-.tag.hot{left:auto;right:14px;background:var(--gold);color:var(--ink)}
-.card .body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
-.card h3{font-family:var(--display);color:var(--maroon);font-size:23px;letter-spacing:.04em;line-height:1.15}
-.card .desc{color:var(--muted);font-size:15px;margin:8px 0 16px}
-.incl{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
-.incl li{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--gold-soft)}
-.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px dashed var(--gold-soft)}
-.price{font-family:var(--display);font-size:34px;color:var(--maroon);line-height:1}
-.price small{font-size:14px;letter-spacing:.1em;margin-left:4px;color:var(--gold)}
-.note{margin-top:30px;text-align:center;font-family:var(--accent);font-style:italic;font-size:22px;color:var(--maroon)}
-@media (max-width:980px){.menu-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.menu-grid{grid-template-columns:1fr}}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px 0 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 55% at 72% 45%,rgba(110,27,29,.55),transparent 70%),radial-gradient(40% 40% at 15% 90%,rgba(201,160,82,.12),transparent 70%),var(--ink)}
+.hero-bg::after{content:"";position:absolute;inset:0;opacity:.6;
+  background:repeating-linear-gradient(45deg,rgba(201,160,82,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,rgba(201,160,82,.07) 0 1px,transparent 1px 34px);
+  -webkit-mask:radial-gradient(70% 70% at 70% 40%,#000,transparent 75%);mask:radial-gradient(70% 70% at 70% 40%,#000,transparent 75%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero-title{font-size:clamp(56px,9.2vw,148px);font-weight:300;line-height:.92;margin:26px 0 30px}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-title .line>span{display:block}
+.hero-title .line:nth-child(2){padding-left:.9em}
+.hero-lead{max-width:470px;color:var(--muted);font-size:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero-visual{position:relative;justify-self:end;width:min(100%,470px)}
+.arch{position:relative;aspect-ratio:.76;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,.8);background:var(--ink-3)}
+.arch img{width:100%;height:118%;object-fit:cover;object-position:50% 50%}
+.arch::after{content:"";position:absolute;inset:12px;border:1px solid rgba(235,207,140,.45);border-radius:999px 999px 18px 18px;pointer-events:none}
+.arch-frame{position:absolute;inset:-18px;border:1px solid var(--line);border-radius:999px 999px 36px 36px;pointer-events:none}
+.badge{position:absolute;left:-58px;bottom:70px;width:142px;height:142px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge text{font:600 11px var(--sans);letter-spacing:.12em;fill:var(--gold-l);text-transform:uppercase}
+.badge b{font:300 34px/1 var(--serif);color:var(--cream)}
+.badge b small{display:block;font:600 9px var(--sans);letter-spacing:.2em;color:var(--gold);text-align:center;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;right:-22px;top:64px;background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);font-size:13px;line-height:1.3}
+.tag b{display:block;font:500 26px/1 var(--serif);color:var(--maroon)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:64px;border-top:1px solid var(--line);padding-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;color:var(--muted)}
+.chips span{display:flex;align-items:center;gap:10px}
+.chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,160,82,.18)}
+.scrolldown{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.scrolldown i{width:1px;height:46px;background:var(--line);position:relative;overflow:hidden}
+.scrolldown i::after{content:"";position:absolute;left:0;top:-50%;width:100%;height:50%;background:var(--gold);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
 
-/* ============ ORDER STEPS ============ */
-.dark{background:var(--ink);color:var(--paper)}
-.dark .head h2{color:var(--paper)}
-.dark .head p{color:rgba(246,236,217,.72)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
-.step{position:relative;border:1px solid rgba(217,169,79,.3);border-radius:var(--r);padding:34px 28px 30px;background:rgba(91,20,22,.35)}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:46px;color:var(--gold-2);line-height:1;display:block;margin-bottom:14px}
-.step h3{font-family:var(--display);letter-spacing:.06em;font-size:19px;margin-bottom:8px}
-.step p{color:rgba(246,236,217,.75);font-size:15.5px}
-.info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
-.info{border-radius:var(--r);padding:26px 28px;background:var(--paper);color:var(--text);display:flex;gap:16px;align-items:flex-start}
-.info .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--maroon);color:var(--gold-2);display:grid;place-items:center}
-.info .ic svg{width:24px;height:24px}
-.info h4{font-family:var(--display);color:var(--maroon);letter-spacing:.06em;font-size:16px;margin-bottom:4px}
-.info p{font-size:15px;color:var(--muted);line-height:1.5}
-.info p b{color:var(--text)}
-@media (max-width:900px){.steps,.info-row{grid-template-columns:1fr}}
+/* marquee */
+.marquee{background:var(--maroon);color:var(--cream);overflow:hidden;padding:26px 0;border-block:1px solid rgba(235,207,140,.25);position:relative;z-index:2}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq-track span{font:300 clamp(30px,4.4vw,58px)/1 var(--serif);white-space:nowrap;padding-right:46px;display:flex;align-items:center;gap:46px}
+.mq-track span i{font-style:normal;color:var(--gold);font-size:.55em}
+.mq-track span:nth-child(even){font-style:italic;color:var(--gold-l)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* ============ ABOUT ============ */
-.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.about .photo{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -34px rgba(42,10,11,.6);border:8px solid #fffaf0;outline:1px solid var(--gold-soft)}
-.about .photo img{width:100%;height:100%;object-fit:cover}
-.about h2{font-family:var(--display);color:var(--maroon);font-size:clamp(30px,4vw,46px);letter-spacing:.05em;line-height:1.08;margin:10px 0 18px}
-.about p{margin-bottom:14px}
-.quote{font-family:var(--accent);font-style:italic;font-size:26px;color:var(--maroon);border-left:3px solid var(--gold);padding-left:18px;margin:24px 0 0;line-height:1.3}
-@media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:36px}.about .photo{aspect-ratio:4/3}}
+/* sections */
+.sec{padding:clamp(100px,14vw,190px) 0;position:relative}
+.manifesto p{font:300 clamp(30px,4.3vw,62px)/1.18 var(--serif);letter-spacing:-.015em;max-width:1120px}
+.manifesto .mw{opacity:.14;transition:none}
+.manifesto .sig{margin-top:48px;display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}
+.gonjong{width:220px;height:46px;color:var(--gold)}
+.gonjong path{fill:none;stroke:currentColor;stroke-width:1.2}
 
-/* ============ LOCATION ============ */
-.loc{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:stretch}
-.loc .panel{background:#fffaf0;border:1px solid var(--gold-soft);border-radius:var(--r);padding:34px}
-.loc dl{display:grid;gap:18px}
-.loc dt{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.loc dd{font-size:16.5px}
-.loc dd a{color:var(--maroon);border-bottom:1px solid var(--gold-soft)}
-.loc .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--gold-soft);min-height:380px;background:var(--paper-3)}
-.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
-@media (max-width:900px){.loc{grid-template-columns:1fr}}
+/* expand */
+.expand{height:100svh;position:relative;overflow:hidden}
+.expand-media{position:absolute;inset:0;overflow:hidden}
+.expand-media img{width:100%;height:100%;object-fit:cover}
+.expand-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,6,.25),rgba(14,8,6,.7))}
+.expand-text{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;padding:24px}
+.expand-text h2{font-size:clamp(46px,8vw,128px)}
+.expand-text p{margin-top:22px;color:var(--cream);opacity:.85;letter-spacing:.3em;text-transform:uppercase;font-size:12.5px}
 
-/* ============ POSTER ============ */
-.poster{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.poster img{border-radius:14px;box-shadow:0 30px 60px -30px rgba(42,10,11,.6);max-height:640px;width:auto;margin:0 auto}
-@media (max-width:900px){.poster{grid-template-columns:1fr}}
+/* menu */
+.menu{background:var(--paper);color:var(--ink);position:relative}
+.menu .eyebrow{color:var(--maroon)}
+.menu em{color:var(--maroon)}
+.menu-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;overflow:hidden}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(24px,4vh,48px)}
+.menu-head .h2{font-size:clamp(40px,5.2vw,80px)}
+@media (min-width:1021px){.menu-pin{height:100svh;padding:clamp(84px,11vh,110px) 0 clamp(24px,4vh,50px)}.dish-media{aspect-ratio:auto;height:min(54svh,540px)}.dish h3{margin:10px 0 12px}.incl{margin:16px 0 22px}.dish-foot{padding-top:16px}.menu-progress{margin-top:clamp(20px,4vh,46px)}}
+.menu-head p{max-width:360px;color:rgba(14,8,6,.66)}
+.menu-track{display:flex;gap:40px;padding-left:max(24px,(100vw - 1240px)/2);width:max-content}
+.dish{width:min(1020px,78vw);display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;background:#f8f0dd;border:1px solid rgba(110,27,29,.14);border-radius:30px;padding:22px}
+.dish-media{aspect-ratio:1/1.05;border-radius:22px;overflow:hidden;position:relative}
+.dish-media img{width:122%;max-width:none;height:100%;object-fit:cover;margin-left:-11%;transition:scale 1.2s var(--ease)}
+.dish:hover .dish-media img{scale:1.06}
+.dish-body{padding:18px 22px 18px 0;position:relative}
+.dish-no{position:absolute;right:20px;top:-6px;font:300 120px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(110,27,29,.3)}
+.dish h3{font-size:clamp(40px,4.6vw,68px);margin:16px 0 18px;color:var(--maroon-d)}
+.dish-body>p{color:rgba(14,8,6,.7);max-width:400px}
+.incl{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}
+.incl li{font-size:13px;font-weight:600;border:1px solid rgba(110,27,29,.25);color:var(--maroon);border-radius:999px;padding:7px 14px}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(110,27,29,.16);padding-top:24px}
+.price{font:300 62px/1 var(--serif);color:var(--maroon-d)}
+.price small{font:600 14px var(--sans);letter-spacing:.14em;margin-left:6px;color:var(--maroon)}
+.menu .btn-gold{background:var(--maroon);color:var(--cream)}
+.menu .btn-gold::before{background:var(--ink)}
+.dish-end{width:min(420px,70vw);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:40px}
+.dish-end h3{font-size:clamp(36px,3.6vw,54px);color:var(--maroon-d)}
+.dish-end p{color:rgba(14,8,6,.68)}
+.menu-progress{height:2px;background:rgba(110,27,29,.14);margin-top:46px;position:relative}
+.menu-progress i{position:absolute;inset:0;background:var(--maroon);transform:scaleX(0);transform-origin:left}
 
-/* ============ CTA ============ */
-.cta{background:var(--maroon);color:var(--paper);text-align:center;padding:90px 0;overflow:hidden}
-.cta h2{font-family:var(--display);font-size:clamp(32px,5vw,58px);letter-spacing:.05em;line-height:1.05}
-.cta p{font-family:var(--accent);font-style:italic;font-size:24px;color:var(--gold-2);margin:12px 0 30px}
-.cta .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cta .btn-ghost{border-color:var(--gold-2);color:var(--paper)}
-.cta .btn-ghost:hover{background:var(--gold-2);color:var(--ink)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:46px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{font:300 clamp(54px,6vw,92px)/1 var(--serif);color:var(--gold-l);display:block}
+.stat span{display:block;margin-top:12px;color:var(--muted);font-size:14.5px}
 
-/* ============ FOOTER ============ */
-footer{background:var(--ink);color:rgba(246,236,217,.7);padding:46px 0 110px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-footer .brand b{color:var(--paper)}
-footer .brand small{color:rgba(246,236,217,.55)}
-footer a:hover{color:var(--gold-2)}
-footer nav{display:flex;gap:20px;flex-wrap:wrap}
+/* steps */
+.steps-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:80px}
+.steps-head p{color:var(--muted);max-width:440px;justify-self:end}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps-line{position:absolute;left:0;right:0;top:46px;height:1px;background:var(--line)}
+.steps-line i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.step{position:relative;padding-top:0}
+.step-n{width:92px;height:92px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);display:grid;place-items:center;font:300 34px/1 var(--serif);color:var(--gold-l);position:relative;z-index:1;margin-bottom:34px}
+.step h3{font-size:34px;margin-bottom:14px}
+.step p{color:var(--muted);max-width:330px}
+.pay{margin-top:80px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 36px}
+.pay p{color:var(--muted)}
+.pay p b{color:var(--cream);font-weight:600}
 
-/* floating WA */
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:999px;padding:14px 20px 14px 16px;font-weight:600;font-size:15px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .25s var(--e)}
-.fab:hover{transform:translateY(-3px)}
-.fab svg{width:24px;height:24px}
-@media (max-width:520px){.fab span{display:none}.fab{padding:15px}}
+/* about */
+.about{background:var(--ink-2)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.about-media{position:relative;aspect-ratio:.82;border-radius:var(--r);overflow:hidden}
+.about-media img{width:100%;height:124%;object-fit:cover}
+.about-small{position:absolute;right:-40px;bottom:-40px;width:46%;aspect-ratio:1;border-radius:18px;overflow:hidden;border:6px solid var(--ink-2)}
+.about-small img{width:100%;height:100%;object-fit:cover}
+.about-wrap{position:relative}
+.about-copy p{color:var(--muted);margin-top:22px;max-width:540px}
+.quote{font:300 italic clamp(28px,3vw,40px)/1.2 var(--serif)!important;color:var(--gold-l)!important;margin-top:40px!important;padding-left:26px;border-left:1px solid var(--gold)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e),transform .9s var(--e)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* location */
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:70px}
+.loc-panel{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:40px}
+.loc-panel dl>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.loc-panel dl>div:first-child{padding-top:0}
+.loc-panel dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.loc-panel dd small{display:block;color:var(--muted);font-size:14px}
+.loc-panel .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.map{border-radius:var(--r);overflow:hidden;min-height:460px;position:relative;border:1px solid var(--line);padding:10px;background:var(--ink-2)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;border-radius:14px;filter:invert(.92) hue-rotate(180deg) sepia(.35) saturate(.8) contrast(.92)}
+
+/* poster */
+.poster{display:grid;grid-template-columns:1fr .8fr;gap:clamp(40px,7vw,100px);align-items:center}
+.poster p{color:var(--muted);margin:22px 0 34px;max-width:480px}
+.poster-card{perspective:1200px}
+.poster-card img{border-radius:18px;box-shadow:0 50px 100px -30px rgba(0,0,0,.85);transform-style:preserve-3d;transition:transform .6s var(--ease);max-width:440px;margin-left:auto;width:100%;height:auto}
+
+/* cta */
+.cta{background:var(--maroon-d);overflow:hidden;text-align:center;padding:clamp(100px,12vw,160px) 0 70px;position:relative}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 30%,rgba(201,160,82,.22),transparent 70%)}
+.cta-big{font:300 italic clamp(110px,24vw,360px)/.85 var(--serif);letter-spacing:-.04em;background:linear-gradient(180deg,var(--gold-l),var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.cta p{position:relative;color:var(--muted);max-width:480px;margin:26px auto 0;font-size:18px}
+.cta-btn{position:relative;margin:50px auto 0;width:210px;height:210px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;font:600 15px/1.35 var(--sans);transition:background .4s}
+.cta-btn:hover{background:var(--cream)}
+.cta-btn svg{display:block;width:30px;height:30px;margin:0 auto 10px}
+.foot{position:relative;margin-top:110px;padding-top:30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;font-size:14px;color:var(--muted);text-align:left}
+.foot nav{display:flex;flex-wrap:wrap;gap:24px}
+.foot a:hover{color:var(--gold-l)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:95;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(0,0,0,.6);transform:scale(0);transition:transform .5s var(--ease)}
+.wa-float.on{transform:scale(1)}
+.wa-float svg{width:30px;height:30px}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav{display:none}.burger{display:grid}
+  .hdr-cta .btn{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:70px}
+  .hero-visual{justify-self:center;width:min(78vw,400px)}
+  .badge{left:-34px;width:118px;height:118px}
+  .tag{right:-14px}
+  .menu-head{flex-direction:column;align-items:flex-start}
+  .menu-track{flex-direction:column;width:auto;padding:0 24px}
+  .dish{width:100%;grid-template-columns:1fr;gap:10px}
+  .dish-body{padding:12px 8px 8px}
+  .dish-media{aspect-ratio:4/3}
+  .dish-end{width:100%;padding:20px 8px}
+  .menu-progress{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps-head,.about-grid,.loc,.poster{grid-template-columns:1fr}
+  .steps-head p{justify-self:start}
+  .steps{grid-template-columns:1fr;gap:56px}
+  .steps-line{display:none}
+  .about-small{right:-10px;bottom:-30px}
+  .poster-card img{margin:0 auto}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding-top:110px}
+  .hero-title .line:nth-child(2){padding-left:.5em}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .scrolldown{display:none}
+  .chips{gap:12px 22px}
+  .price{font-size:50px}
+  .dish-no{font-size:84px}
+  .dish-foot{flex-wrap:wrap}
+  .loc-panel{padding:28px 22px}
+  .loc-panel dl>div{grid-template-columns:1fr;gap:4px}
+  .map,.map iframe{min-height:340px}
+  .pay{padding:26px 22px}
+  .cta-btn{width:180px;height:180px}
+  .ld-count{right:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.mq-track,.badge svg,.scrolldown i::after,.wa-float::after{animation:none}
+  .manifesto .mw{opacity:1}
+}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.88 9.88 0 0 1 9.89 9.89c0 5.45-4.44 9.88-9.9 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4l-2-3H8M13.5 17 11 11"/></g></symbol>
-  <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36A9.43 9.43 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.9.98 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45m8.04-17.49A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 0 0 5.72 1.46h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.03"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 4v14M6 12l6 6 6-6M5 21h14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.15a3.5 3.5 0 0 1 0 6.7"/></symbol>
 </svg>
 
-<!-- NAV -->
-<header class="nav" id="nav">
-  <div class="wrap">
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>Pesan</span></div>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <img src="logo.svg" alt="">
+    <div class="ld-name">SEDERHANA</div>
+    <div class="ld-sub">Masakan Padang Rumahan · Kairo</div>
+  </div>
+  <div class="ld-count"><span>0</span></div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="wrap hdr-in">
     <a href="#top" class="brand" aria-label="Sederhana Resto, ke atas">
       <img src="logo.svg" alt="" width="40" height="40">
-      <span><b>SEDERHANA</b><small>Take away &amp; delivery</small></span>
+      <span>Sederhana<small>Resto · Kairo</small></span>
     </a>
-    <ul>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#pesan">Cara Pesan</a></li>
-      <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#lokasi">Lokasi</a></li>
-    </ul>
-    <a class="btn btn-wa btn-sm" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#menu">Menu</a><a href="#pesan">Cara Pesan</a><a href="#tentang">Tentang</a><a href="#lokasi">Lokasi</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-gold btn-sm magnetic" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg><span class="lbl"><span>Pesan Sekarang</span><span aria-hidden="true">Pesan Sekarang</span></span></a>
+      <button class="burger" aria-label="Buka menu" aria-expanded="false"><i></i></button>
+    </div>
   </div>
 </header>
+<nav class="mnav" aria-label="Navigasi seluler">
+  <a href="#menu">Menu <small>01</small></a>
+  <a href="#pesan">Cara Pesan <small>02</small></a>
+  <a href="#tentang">Tentang <small>03</small></a>
+  <a href="#lokasi">Lokasi <small>04</small></a>
+  <p>Setiap hari 06.00–14.00 · Gratis antar se-Gamaliya<br>WhatsApp +20 150 711 6327</p>
+</nav>
 
 <main id="top">
+
 <!-- HERO -->
 <section class="hero">
-  <div class="songket" style="position:absolute;inset:0" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <svg class="gonjong" viewBox="0 0 300 70" aria-hidden="true"><path d="M4 66 C40 62 58 34 72 8 C92 40 118 52 150 54 C182 52 208 40 228 8 C242 34 260 62 296 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M60 66V54M240 66V54M110 66V50M190 66V50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      <div class="eyebrow">Masakan Padang Rumahan · Kairo</div>
-      <h1>Sederhana<br>Resto</h1>
-      <div class="tagline">Obat kangen masakan rumah, diantar ke pintu Anda.</div>
-      <p class="lead">Rendang daging yang dimasak lama sampai bumbunya meresap, ayam rendang, dan ayam bakar. Semua paket sudah lengkap dengan nasi hangat, sambal ijo, dan lalapan.</p>
-      <div class="ctas">
-        <a class="btn btn-wa" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
-        <a class="btn btn-ghost" href="#menu">Lihat Menu</a>
-      </div>
-      <div class="chips">
-        <span class="chip"><i></i>Gratis antar se-Gamaliya</span>
-        <span class="chip"><i></i>Antar 06.00–14.00</span>
-        <span class="chip"><i></i>Porsi terbatas</span>
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-in">Masakan Padang Rumahan · Gamaliya, Kairo</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Rendang</span></span>
+        <span class="line"><span><em>rumahan,</em></span></span>
+        <span class="line"><span>rasa kampung.</span></span>
+      </h1>
+      <p class="hero-lead hero-in">Rendang daging yang dimasak lama sampai bumbunya meresap, ayam rendang, dan ayam bakar. Setiap paket sudah lengkap dengan nasi hangat, sambal ijo, dan lalapan.</p>
+      <div class="hero-ctas hero-in">
+        <a class="btn btn-gold magnetic" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg><span class="lbl"><span>Pesan via WhatsApp</span><span aria-hidden="true">Pesan via WhatsApp</span></span></a>
+        <a class="btn btn-line" href="#menu"><span class="lbl"><span>Lihat Menu</span><span aria-hidden="true">Lihat Menu</span></span><svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="plate p1"><img src="rendang-daging.jpg" alt="" fetchpriority="high"></div>
-      <div class="plate p2"><img src="ayam-bakar.jpg" alt=""></div>
-      <div class="stamp"><span>mulai</span><b>90</b><span>LE / paket</span></div>
+    <div class="hero-visual">
+      <div class="arch-frame hero-pop"></div>
+      <div class="arch" data-cursor="Pesan">
+        <img src="rendang-daging.jpg" alt="Rendang daging Sederhana Resto dengan nasi, sambal ijo, dan lalapan" width="1069" height="722" fetchpriority="high">
+      </div>
+      <div class="badge hero-pop">
+        <svg viewBox="0 0 142 142" aria-hidden="true"><defs><path id="circ" d="M71 71m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs><text><textPath href="#circ" textLength="330" lengthAdjust="spacing">Gratis antar ✦ se-Gamaliya ✦ </textPath></text></svg>
+        <b>0<small>LE ONGKIR</small></b>
+      </div>
+      <div class="tag hero-pop">Paket mulai<b>90 LE</b></div>
+    </div>
+  </div>
+  <div class="wrap hero-foot hero-in">
+    <div class="chips"><span>Buka setiap hari 06.00–14.00</span><span>Take away &amp; delivery</span><span>Lengkap nasi, sambal ijo, lalapan</span></div>
+    <div class="scrolldown"><i></i>Gulir</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Rendang Daging <i>✦</i></span><span>Ayam Rendang <i>✦</i></span><span>Ayam Bakar <i>✦</i></span><span>Sambal Ijo <i>✦</i></span><span>Lalapan Segar <i>✦</i></span><span>Nasi Hangat <i>✦</i></span>
+    <span>Rendang Daging <i>✦</i></span><span>Ayam Rendang <i>✦</i></span><span>Ayam Bakar <i>✦</i></span><span>Sambal Ijo <i>✦</i></span><span>Lalapan Segar <i>✦</i></span><span>Nasi Hangat <i>✦</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="sec manifesto">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal style="margin-bottom:40px">Dapur Kami</p>
+    <p class="mtext">Kami memasak seperti di rumah. Santan dan rempah diaduk perlahan berjam-jam, sampai rendangnya kering, gelap, dan bumbunya meresap ke serat daging. Lalu kami antar, <em>masih hangat,</em> ke pintu Anda di Gamaliya.</p>
+    <div class="sig" data-reveal>
+      <svg class="gonjong" viewBox="0 0 220 46" aria-hidden="true"><path d="M2 42 Q34 40 50 6 Q58 28 80 32 Q100 34 110 18 Q120 34 140 32 Q162 28 170 6 Q186 40 218 42"/><path d="M2 42 H218"/></svg>
+      <span>Sederhana di nama, kaya di bumbu.</span>
     </div>
   </div>
 </section>
 
-<div class="strip" aria-hidden="true"><div class="track">
-  <span>RENDANG DAGING</span><span>AYAM RENDANG</span><span>AYAM BAKAR</span><span>SAMBAL IJO</span><span>GRATIS ANTAR GAMALIYA</span><span>PORSI TERBATAS</span>
-  <span>RENDANG DAGING</span><span>AYAM RENDANG</span><span>AYAM BAKAR</span><span>SAMBAL IJO</span><span>GRATIS ANTAR GAMALIYA</span><span>PORSI TERBATAS</span>
-</div></div>
+<!-- EXPAND -->
+<section class="expand" aria-label="Dimasak pelan, disajikan hangat">
+  <div class="expand-media"><img src="ayam-bakar.jpg" alt="Ayam bakar Sederhana Resto dengan nasi dan sambal" width="1400" height="1050" loading="lazy"></div>
+  <div class="expand-text">
+    <div>
+      <h2>Dimasak pelan.<br><em>Disajikan hangat.</em></h2>
+      <p>Masakan Padang · Kairo</p>
+    </div>
+  </div>
+</section>
 
 <!-- MENU -->
-<section class="sec" id="menu">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="orn eyebrow">Menu Hari Ini</div>
-      <h2>Tiga Paket Andalan</h2>
-      <p>Setiap paket sudah termasuk nasi putih, sambal ijo khas Padang, dan lalapan segar. Tinggal pilih lauknya.</p>
+<section class="menu" id="menu">
+  <div class="menu-pin">
+    <div class="wrap menu-head">
+      <div>
+        <p class="eyebrow" data-reveal>Menu · 3 Paket Andalan</p>
+        <h2 class="h2" data-split style="margin-top:22px">Tiga paket, <em>satu rasa rumah.</em></h2>
+      </div>
+      <p data-reveal>Semua paket sudah lengkap dengan nasi putih hangat, sambal ijo, dan lalapan. Porsi setiap hari terbatas, jadi pesan lebih awal.</p>
     </div>
-    <div class="menu-grid">
-      <article class="card rv">
-        <figure><img src="rendang-daging.jpg" alt="Rendang daging sapi bumbu Padang di piring kuning" loading="lazy" width="1069" height="722"><span class="tag">PAKET 1</span><span class="tag hot">FAVORIT</span></figure>
-        <div class="body">
-          <h3>Paket Rendang Daging</h3>
-          <p class="desc">Daging sapi dimasak perlahan dengan santan dan rempah Minang hingga kering, gelap, dan empuk.</p>
-          <ul class="incl"><li>Nasi</li><li>Sambal ijo</li><li>Lalapan</li></ul>
-          <div class="foot"><div class="price">100<small>LE</small></div><a class="btn btn-wa btn-sm" data-wa="Paket 1 · Rendang Daging (100 LE)" href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan</a></div>
+    <div class="menu-track">
+      <article class="dish">
+        <div class="dish-media" data-cursor="Pesan"><img src="rendang-daging.jpg" alt="Paket Rendang Daging" width="1069" height="722" loading="lazy"></div>
+        <div class="dish-body">
+          <span class="dish-no">01</span>
+          <p class="eyebrow">Paket 1</p>
+          <h3>Rendang <em>Daging</em></h3>
+          <p>Daging sapi dimasak perlahan dengan santan dan rempah Minang hingga kering, gelap, dan empuk.</p>
+          <ul class="incl"><li>Nasi putih</li><li>Sambal ijo</li><li>Lalapan</li></ul>
+          <div class="dish-foot"><span class="price">100<small>LE</small></span><a class="btn btn-gold magnetic" data-wa="Paket 1 · Rendang Daging (100 LE)" href="https://wa.me/201507116327"><span class="lbl"><span>Pesan Paket 1</span><span aria-hidden="true">Pesan Paket 1</span></span><svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </article>
-      <article class="card rv">
-        <figure><img src="ayam-rendang.jpg" alt="Paha ayam rendang berbalut bumbu rendang pekat" loading="lazy" width="1069" height="716"><span class="tag">PAKET 2</span></figure>
-        <div class="body">
-          <h3>Paket Ayam Rendang</h3>
-          <p class="desc">Potongan ayam besar berbalut bumbu rendang yang pekat, gurih, dan sedikit pedas.</p>
-          <ul class="incl"><li>Nasi</li><li>Sambal ijo</li><li>Lalapan</li></ul>
-          <div class="foot"><div class="price">90<small>LE</small></div><a class="btn btn-wa btn-sm" data-wa="Paket 2 · Ayam Rendang (90 LE)" href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan</a></div>
+      <article class="dish">
+        <div class="dish-media" data-cursor="Pesan"><img src="ayam-rendang.jpg" alt="Paket Ayam Rendang" width="1069" height="716" loading="lazy"></div>
+        <div class="dish-body">
+          <span class="dish-no">02</span>
+          <p class="eyebrow">Paket 2</p>
+          <h3>Ayam <em>Rendang</em></h3>
+          <p>Potongan ayam besar berbalut bumbu rendang yang pekat, gurih, dan sedikit pedas.</p>
+          <ul class="incl"><li>Nasi putih</li><li>Sambal ijo</li><li>Lalapan</li></ul>
+          <div class="dish-foot"><span class="price">90<small>LE</small></span><a class="btn btn-gold magnetic" data-wa="Paket 2 · Ayam Rendang (90 LE)" href="https://wa.me/201507116327"><span class="lbl"><span>Pesan Paket 2</span><span aria-hidden="true">Pesan Paket 2</span></span><svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </article>
-      <article class="card rv">
-        <figure><img src="ayam-bakar.jpg" alt="Ayam bakar bumbu merah dengan bagian gosong karamel" loading="lazy" width="1400" height="1050"><span class="tag">PAKET 3</span></figure>
-        <div class="body">
-          <h3>Paket Ayam Bakar</h3>
-          <p class="desc">Ayam dibakar sampai pinggirnya karamel, disajikan bersama bumbu rendang sebagai cocolan.</p>
-          <ul class="incl"><li>Nasi</li><li>Sambal ijo</li><li>Bumbu rendang</li><li>Lalapan</li></ul>
-          <div class="foot"><div class="price">90<small>LE</small></div><a class="btn btn-wa btn-sm" data-wa="Paket 3 · Ayam Bakar (90 LE)" href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan</a></div>
+      <article class="dish">
+        <div class="dish-media" data-cursor="Pesan"><img src="ayam-bakar.jpg" alt="Paket Ayam Bakar" width="1400" height="1050" loading="lazy"></div>
+        <div class="dish-body">
+          <span class="dish-no">03</span>
+          <p class="eyebrow">Paket 3</p>
+          <h3>Ayam <em>Bakar</em></h3>
+          <p>Ayam dibakar sampai pinggirnya karamel, disajikan bersama bumbu rendang sebagai cocolan.</p>
+          <ul class="incl"><li>Nasi putih</li><li>Sambal ijo</li><li>Lalapan</li></ul>
+          <div class="dish-foot"><span class="price">90<small>LE</small></span><a class="btn btn-gold magnetic" data-wa="Paket 3 · Ayam Bakar (90 LE)" href="https://wa.me/201507116327"><span class="lbl"><span>Pesan Paket 3</span><span aria-hidden="true">Pesan Paket 3</span></span><svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </article>
+      <div class="dish-end">
+        <h3>Pesan untuk <em>serumah?</em></h3>
+        <p>Tulis saja jumlah tiap paket di WhatsApp. Kami bantu atur pesanan untuk teman serumah, kajian, atau acara kecil.</p>
+        <a class="btn btn-gold magnetic" data-wa href="https://wa.me/201507116327" style="align-self:flex-start"><svg><use href="#i-wa"/></svg><span class="lbl"><span>Chat Kami</span><span aria-hidden="true">Chat Kami</span></span></a>
+      </div>
     </div>
-    <p class="note rv">Siapa cepat, dia dapat. Porsi setiap hari terbatas.</p>
+    <div class="wrap menu-progress"><i></i></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap stats">
+    <div class="stat" data-reveal><b><span data-count="3">3</span></b><span>Paket andalan, lengkap nasi &amp; lauk</span></div>
+    <div class="stat" data-reveal><b><span data-count="0">0</span> LE</b><span>Ongkir antar se-Gamaliya</span></div>
+    <div class="stat" data-reveal><b><span data-count="7">7</span> hari</b><span>Buka setiap hari dalam seminggu</span></div>
+    <div class="stat" data-reveal><b>06–14</b><span>Jam antar, pagi sampai siang</span></div>
   </div>
 </section>
 
 <!-- CARA PESAN -->
-<section class="sec dark" id="pesan">
-  <div class="songket-dark" style="position:absolute;inset:0" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="head rv">
-      <div class="orn eyebrow">Cara Pesan</div>
-      <h2>Tiga Langkah, Rendang Sampai</h2>
-      <p>Tidak perlu aplikasi. Cukup chat WhatsApp, kami yang antar.</p>
+<section class="sec" id="pesan">
+  <div class="wrap">
+    <div class="steps-head">
+      <div>
+        <p class="eyebrow" data-reveal>Cara Pesan</p>
+        <h2 class="h2" data-split style="margin-top:22px">Tiga langkah, <em>rendang sampai.</em></h2>
+      </div>
+      <p data-reveal>Tidak perlu aplikasi. Cukup WhatsApp, lalu makanan diantar ke rumah atau Anda ambil sendiri di dapur kami.</p>
     </div>
     <div class="steps">
-      <div class="step rv"><h3>Pilih paket</h3><p>Rendang daging, ayam rendang, atau ayam bakar. Boleh pesan beberapa paket sekaligus.</p></div>
-      <div class="step rv"><h3>Chat WhatsApp</h3><p>Kirim nama, jumlah paket, dan alamat lengkap ke <b style="color:var(--gold-2)">+20 150 711 6327</b>.</p></div>
-      <div class="step rv"><h3>Terima &amp; bayar</h3><p>Pesanan diantar gratis se-Gamaliya. Bayar tunai saat terima atau transfer SeaBank.</p></div>
+      <div class="steps-line"><i></i></div>
+      <div class="step" data-reveal><div class="step-n">01</div><h3>Pilih paket</h3><p>Rendang Daging, Ayam Rendang, atau Ayam Bakar. Boleh campur beberapa paket sekaligus.</p></div>
+      <div class="step" data-reveal><div class="step-n">02</div><h3>Kirim WhatsApp</h3><p>Tulis nama, alamat lengkap, dan jumlah paket. Pesan otomatis sudah kami siapkan di tombol pesan.</p></div>
+      <div class="step" data-reveal><div class="step-n">03</div><h3>Diantar hangat</h3><p>Gratis antar se-Gamaliya antara 06.00 dan 14.00, atau ambil sendiri (take away).</p></div>
     </div>
-    <div class="info-row">
-      <div class="info rv"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h4>Jam Antar</h4><p><b>06.00 – 14.00</b> waktu Kairo. Pesan lebih awal, porsi terbatas.</p></div></div>
-      <div class="info rv"><div class="ic"><svg><use href="#i-bike"/></svg></div><div><h4>Ongkir</h4><p><b>Gratis</b> untuk area Gamaliya. Di luar area, tanyakan via WhatsApp.</p></div></div>
-      <div class="info rv"><div class="ic"><svg><use href="#i-cash"/></svg></div><div><h4>Pembayaran</h4><p><b>Tunai EGP</b> atau <b>transfer SeaBank</b>.</p></div></div>
+    <div class="pay" data-reveal>
+      <p><b>Pembayaran:</b> tunai saat diterima atau transfer (SeaBank). Detailnya kami kirim saat konfirmasi pesanan.</p>
+      <a class="btn btn-gold btn-sm magnetic" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg><span class="lbl"><span>Mulai Pesan</span><span aria-hidden="true">Mulai Pesan</span></span></a>
     </div>
   </div>
 </section>
 
 <!-- TENTANG -->
 <section class="sec about" id="tentang">
-  <div class="wrap">
-    <div class="photo rv"><img src="ayam-rendang.jpg" alt="Ayam rendang Sederhana Resto" loading="lazy"></div>
-    <div class="rv">
-      <div class="eyebrow">Tentang Kami</div>
-      <h2>Rasa Padang, Dimasak di Kairo</h2>
-      <p>Sederhana Resto lahir dari dapur rumahan di Gamaliya untuk teman-teman di Kairo, terutama para pelajar dan mahasiswa, yang rindu masakan kampung halaman.</p>
-      <p>Rendangnya dimasak perlahan sampai bumbunya meresap, dan setiap porsi dikemas rapi untuk dibawa pulang atau diantar. Menunya sedikit, karena kami memilih memasak sedikit menu dengan sungguh-sungguh.</p>
-      <p class="quote">“Sederhana di nama, kaya di bumbu.”</p>
+  <div class="wrap about-grid">
+    <div class="about-wrap">
+      <div class="about-media" data-clip><img src="ayam-rendang.jpg" alt="Ayam rendang Sederhana Resto" width="1069" height="716" loading="lazy" data-inner></div>
+      <div class="about-small" data-reveal><img src="rendang-daging.jpg" alt="" width="1069" height="722" loading="lazy"></div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow" data-reveal>Tentang Kami</p>
+      <h2 class="h2" data-split style="margin-top:22px">Rasa Padang, <em>dimasak di Kairo.</em></h2>
+      <p data-reveal>Sederhana Resto adalah dapur rumahan masakan Padang di Gamaliya, dekat kawasan Al-Azhar. Kami memasak untuk siapa saja yang rindu rasa kampung halaman: mahasiswa, keluarga, dan teman-teman di perantauan.</p>
+      <p data-reveal>Menunya sengaja sedikit supaya setiap porsi dimasak dengan sungguh-sungguh dan sampai ke tangan Anda masih hangat.</p>
+      <p class="quote" data-reveal>“Sederhana di nama, kaya di bumbu.”</p>
     </div>
   </div>
 </section>
 
 <!-- LOKASI -->
-<section class="sec" id="lokasi" style="padding-top:20px">
+<section class="sec" id="lokasi">
   <div class="wrap">
-    <div class="head rv">
-      <div class="orn eyebrow">Lokasi &amp; Kontak</div>
-      <h2>Dapur Kami di Gamaliya</h2>
-      <p>Bisa ambil sendiri (take away) atau diantar. Hubungi kami dulu sebelum datang.</p>
-    </div>
+    <p class="eyebrow" data-reveal>Lokasi &amp; Kontak</p>
+    <h2 class="h2" data-split style="margin-top:22px">Dapur kami di <em>Gamaliya.</em></h2>
     <div class="loc">
-      <div class="panel rv">
+      <div class="loc-panel" data-reveal>
         <dl>
-          <div><dt>Alamat</dt><dd>El Gamaleya, Kairo, Mesir<br><span style="color:var(--muted);font-size:14.5px">Plus Code: 27X9+X3 Kairo</span></dd></div>
-          <div><dt>Jam antar</dt><dd>Setiap hari, 06.00 – 14.00</dd></div>
+          <div><dt>Alamat</dt><dd>Jl. Karakosh, dekat Jl. Al Gamali<br>El Gamaleya, Kairo, Mesir<small>Plus Code: 27X9+X3W El Gamaliya</small></dd></div>
+          <div><dt>Jam antar</dt><dd>Setiap hari, 06.00–14.00</dd></div>
           <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/201507116327">+20 150 711 6327</a></dd></div>
           <div><dt>Facebook</dt><dd>sdrhna restoo</dd></div>
         </dl>
         <div class="btns">
-          <a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=30.050000,31.267700" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Buka di Google Maps</a>
-          <a class="btn btn-ghost btn-sm" href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener"><svg><use href="#i-users"/></svg>Gabung Grup Info</a>
+          <a class="btn btn-line btn-sm" href="https://maps.google.com/?q=30.050000,31.267700" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span class="lbl"><span>Buka di Google Maps</span><span aria-hidden="true">Buka di Google Maps</span></span></a>
+          <a class="btn btn-line btn-sm" href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener"><svg><use href="#i-users"/></svg><span class="lbl"><span>Gabung Grup Info</span><span aria-hidden="true">Gabung Grup Info</span></span></a>
         </div>
       </div>
-      <div class="map rv">
-        <iframe title="Peta lokasi Sederhana Resto di Gamaliya, Kairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=30.050000,31.267700&z=16&output=embed"></iframe>
+      <div class="map" data-reveal>
+        <iframe title="Peta lokasi Sederhana Resto di Gamaliya, Kairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=30.050000,31.267700&z=17&output=embed"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<!-- POSTER MENU -->
-<section class="sec" style="background:var(--paper-2);padding:84px 0">
+<!-- POSTER -->
+<section class="sec about" style="padding-top:clamp(90px,10vw,140px)">
   <div class="wrap poster">
-    <div class="rv">
-      <div class="eyebrow">Menu Lengkap</div>
-      <h2 style="font-family:var(--display);color:var(--maroon);font-size:clamp(30px,4vw,44px);letter-spacing:.05em;line-height:1.08;margin:10px 0 16px">Simpan &amp; Bagikan Menu Kami</h2>
-      <p style="margin-bottom:24px">Kirim poster menu ini ke grup angkatan, teman serumah, atau keluarga. Info menu harian dan promo selalu kami bagikan lebih dulu di grup WhatsApp.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="btn btn-ghost" href="menu-poster.jpg" download="Menu-Sederhana-Resto.jpg">Unduh Poster Menu</a>
-        <a class="btn btn-wa" href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener"><svg><use href="#i-users"/></svg>Gabung Grup WhatsApp</a>
+    <div>
+      <p class="eyebrow" data-reveal>Menu Lengkap</p>
+      <h2 class="h2" data-split style="margin-top:22px">Simpan &amp; <em>bagikan.</em></h2>
+      <p data-reveal>Kirim poster menu ini ke grup angkatan, teman serumah, atau keluarga. Info menu harian dan promo selalu kami bagikan lebih dulu di grup WhatsApp.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px" data-reveal>
+        <a class="btn btn-gold magnetic" href="menu-poster.jpg" download="Menu-Sederhana-Resto.jpg"><svg><use href="#i-down"/></svg><span class="lbl"><span>Unduh Poster</span><span aria-hidden="true">Unduh Poster</span></span></a>
+        <a class="btn btn-line" href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener"><svg><use href="#i-users"/></svg><span class="lbl"><span>Gabung Grup WhatsApp</span><span aria-hidden="true">Gabung Grup WhatsApp</span></span></a>
       </div>
     </div>
-    <img class="rv" src="menu-poster.jpg" alt="Poster menu Sederhana Resto: Paket Rendang Daging 100 EGP, Ayam Rendang 90 EGP, Ayam Bakar 90 EGP" loading="lazy" width="843" height="1264">
+    <div class="poster-card" data-reveal><img src="menu-poster.jpg" alt="Poster menu Sederhana Resto: Paket Rendang Daging 100 EGP, Ayam Rendang 90 EGP, Ayam Bakar 90 EGP" width="843" height="1264" loading="lazy"></div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta">
   <div class="wrap">
-    <h2>Lapar? Kangen Rumah?</h2>
-    <p>Chat sekarang, jangan sampai kehabisan.</p>
-    <div class="ctas">
-      <a class="btn btn-wa" data-wa href="https://wa.me/201507116327"><svg><use href="#i-wa"/></svg>Pesan via WhatsApp</a>
-      <a class="btn btn-ghost" href="#menu">Lihat Menu</a>
-    </div>
+    <div class="cta-big" aria-hidden="true">Lapar?</div>
+    <h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Lapar? Pesan sekarang</h2>
+    <p data-reveal>Kangen masakan rumah? Satu pesan WhatsApp, dan rendang hangat segera menuju pintu Anda.</p>
+    <a class="cta-btn magnetic" data-wa href="https://wa.me/201507116327"><span><svg><use href="#i-wa"/></svg>Pesan via<br>WhatsApp</span></a>
+    <footer class="foot">
+      <div>© <span id="yr">2026</span> Sederhana Resto · Masakan Padang Rumahan, Kairo</div>
+      <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a><a href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener">Grup WhatsApp</a></nav>
+      <div>Setiap hari 06.00–14.00</div>
+    </footer>
   </div>
 </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="brand"><img src="logo.svg" alt="" width="40" height="40"><span><b>SEDERHANA</b><small>Masakan Padang · Gamaliya, Kairo</small></span></div>
-    <nav><a href="#menu">Menu</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a><a href="https://chat.whatsapp.com/E10CEQujkIM1Dio6XP3xMu" target="_blank" rel="noopener">Grup WhatsApp</a></nav>
-    <div>© <span id="yr">2026</span> Sederhana Resto</div>
-  </div>
-</footer>
-
-<a class="fab" data-wa href="https://wa.me/201507116327" aria-label="Pesan via WhatsApp"><svg><use href="#i-wa"/></svg><span>Pesan Sekarang</span></a>
+<a class="wa-float" data-wa href="https://wa.me/201507116327" aria-label="Pesan lewat WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script>
+/* fallback: never trap the page behind the loader */
+setTimeout(function(){document.documentElement.classList.add('loaded')},5000);
+document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){
   var NUM='201507116327';
   document.querySelectorAll('[data-wa]').forEach(function(a){
     var p=a.getAttribute('data-wa');
-    var msg=p
-      ? 'Assalamualaikum Sederhana Resto, saya mau pesan:\n- '+p+' x 1\n\nNama: \nAlamat: '
-      : 'Assalamualaikum Sederhana Resto, saya mau pesan:\n- \n\nNama: \nAlamat: ';
-    a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
-    a.target='_blank'; a.rel='noopener';
+    var msg=p?'Assalamualaikum Sederhana Resto, saya mau pesan:\n- '+p+' x 1\n\nNama: \nAlamat: '
+             :'Assalamualaikum Sederhana Resto, saya mau pesan:\n- \n\nNama: \nAlamat: ';
+    a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';
   });
-  var nav=document.getElementById('nav');
-  function onScroll(){nav.classList.toggle('solid',window.scrollY>20)}
-  onScroll(); addEventListener('scroll',onScroll,{passive:true});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
-  document.getElementById('yr').textContent=new Date().getFullYear();
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded',function(){
+  var html=document.documentElement;
+  var hdr=document.querySelector('.hdr'), burger=document.querySelector('.burger'), waF=document.querySelector('.wa-float');
+
+  /* mobile menu */
+  function closeMenu(){html.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}
+  burger.addEventListener('click',function(){var o=html.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+
+  if(!window.gsap||!window.ScrollTrigger){html.classList.add('loaded');waF.classList.add('on');return;}
+  gsap.registerPlugin(ScrollTrigger);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(pointer: fine)').matches;
+
+  /* smooth scroll */
+  var lenis=null;
+  if(window.Lenis&&!reduce){
+    lenis=new Lenis({lerp:.09,wheelMultiplier:1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'); var t=id==='#top'?0:document.querySelector(id); if(t===null)return;
+      e.preventDefault(); closeMenu();
+      if(lenis) lenis.scrollTo(t,{offset:0,duration:1.6});
+      else if(t===0) window.scrollTo({top:0,behavior:'smooth'}); else t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* split headings into words */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    function walk(node){
+      Array.from(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part)return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+            var w=document.createElement('span');w.className='w';var i=document.createElement('span');i.textContent=part;w.appendChild(i);frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1 && n.tagName!=='BR'){walk(n);}
+      });
+    }
+    walk(el);
+  });
+  /* manifesto words */
+  var mt=document.querySelector('.mtext');
+  (function wrap(node){
+    Array.from(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return;}var s=document.createElement('span');s.className='mw';s.textContent=p;f.appendChild(s);});node.replaceChild(f,n);}
+      else if(n.nodeType===1)wrap(n);
+    });
+  })(mt);
+
+  /* initial states for hero */
+  if(!reduce){
+    gsap.set('.hero-title .line>span',{yPercent:110});
+    gsap.set('.hero-in',{y:30,opacity:0});
+    gsap.set('.arch',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 26px 26px)'});
+    gsap.set('.arch img',{scale:1.35});
+    gsap.set('.hero-pop',{scale:.6,opacity:0});
+  }
+
+  /* loader */
+  var cnt={v:0}, cEl=document.querySelector('.ld-count span');
+  var tl=gsap.timeline();
+  tl.to(cnt,{v:100,duration:reduce?.2:1.5,ease:'power2.inOut',onUpdate:function(){cEl.textContent=Math.round(cnt.v)}})
+    .to('.ld-bar',{scaleX:1,duration:reduce?.2:1.5,ease:'power2.inOut'},0)
+    .to('.ld-in',{y:-30,opacity:0,duration:.6,ease:'power3.in'},'+=.1')
+    .to('#loader',{yPercent:-100,duration:1,ease:'expo.inOut',onComplete:function(){
+      html.classList.add('loaded');gsap.set('#loader',{display:'none'});if(lenis)lenis.start();
+    }},'-=.2');
+  if(!reduce){
+    tl.to('.arch',{clipPath:'inset(0% 0% 0% 0% round 999px 999px 26px 26px)',duration:1.5,ease:'expo.out'},'-=.45')
+      .to('.arch img',{scale:1,duration:2,ease:'expo.out'},'<')
+      .to('.hero-title .line>span',{yPercent:0,duration:1.3,stagger:.1,ease:'expo.out'},'<.1')
+      .to('.hero-in',{y:0,opacity:1,duration:1,stagger:.08,ease:'power3.out'},'<.35')
+      .to('.hero-pop',{scale:1,opacity:1,duration:1,stagger:.12,ease:'back.out(1.6)'},'<.1');
+  }
+  tl.add(function(){waF.classList.add('on')});
+
+  /* header hide on scroll down */
+  ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){
+    var y=s.scroll(); hdr.classList.toggle('is-solid',y>40);
+    hdr.classList.toggle('is-hidden',s.direction===1&&y>500&&!html.classList.contains('menu-open'));
+  }});
+
+  if(reduce){ScrollTrigger.refresh();return;}
+
+  /* hero parallax out */
+  gsap.to('.hero-visual',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.arch img',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-copy',{y:-80,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* marquee skew by velocity */
+  var mq=document.querySelector('.mq-track'), skewTo=gsap.quickTo(mq,'skewX',{duration:.5,ease:'power3'});
+  ScrollTrigger.create({onUpdate:function(s){skewTo(gsap.utils.clamp(-12,12,s.getVelocity()/-260))}});
+
+  /* split heading reveals */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,rotate:4,duration:1.2,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+  });
+  /* generic reveals */
+  gsap.set('[data-reveal]',{opacity:0});
+  ScrollTrigger.batch('[data-reveal]',{start:'top 88%',onEnter:function(els){gsap.fromTo(els,{y:50,opacity:0},{y:0,opacity:1,duration:1.1,stagger:.1,ease:'power3.out',overwrite:true})}});
+
+  /* manifesto word scrub */
+  gsap.to('.mw',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.mtext',start:'top 78%',end:'bottom 45%',scrub:true}});
+  gsap.from('.gonjong path',{strokeDasharray:400,strokeDashoffset:400,duration:2,ease:'power2.out',scrollTrigger:{trigger:'.gonjong',start:'top 90%'}});
+
+  /* expand image (pinned clip-path) */
+  var ex=gsap.timeline({scrollTrigger:{trigger:'.expand',start:'top top',end:'+=130%',pin:true,scrub:1}});
+  ex.fromTo('.expand-media',{clipPath:'inset(26% 30% 26% 30% round 300px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'})
+    .fromTo('.expand-media img',{scale:1.4},{scale:1,ease:'none'},0)
+    .fromTo('.expand-text>div',{opacity:0,y:60},{opacity:1,y:0,ease:'none',duration:.4},.55);
+
+  /* about image clip + inner parallax */
+  gsap.fromTo('[data-clip]',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'[data-clip]',start:'top 80%'}});
+  gsap.fromTo('[data-inner]',{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.about-media',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.about-small',{yPercent:30},{yPercent:-20,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* counters */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end=+el.dataset.count, o={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){gsap.to(o,{v:end,duration:1.6,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+  });
+
+  /* CTA big word */
+  gsap.fromTo('.cta-big',{yPercent:40,scale:.85},{yPercent:0,scale:1,ease:'none',scrollTrigger:{trigger:'.cta',start:'top bottom',end:'top 20%',scrub:true}});
+
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:1021px)',function(){
+    /* horizontal menu */
+    var track=document.querySelector('.menu-track');
+    function dist(){return track.scrollWidth-window.innerWidth+Math.max(24,(window.innerWidth-1240)/2)}
+    var hz=gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.menu',start:'top top',end:function(){return '+='+dist()},pin:'.menu-pin',scrub:1,invalidateOnRefresh:true}});
+    gsap.to('.menu-progress i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.menu',start:'top top',end:function(){return '+='+dist()},scrub:true}});
+    document.querySelectorAll('.dish').forEach(function(d){
+      gsap.fromTo(d.querySelector('.dish-media img'),{xPercent:-8},{xPercent:8,ease:'none',scrollTrigger:{trigger:d,containerAnimation:hz,start:'left right',end:'right left',scrub:true}});
+      gsap.from(d.querySelector('.dish-no'),{xPercent:60,opacity:0,ease:'none',scrollTrigger:{trigger:d,containerAnimation:hz,start:'left 90%',end:'left 40%',scrub:true}});
+    });
+    /* steps line */
+    gsap.to('.steps-line i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.steps',start:'top 75%',end:'bottom 55%',scrub:true}});
+  });
+  mm.add('(max-width:1020px)',function(){
+    document.querySelectorAll('.dish').forEach(function(d){
+      gsap.from(d,{y:80,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:d,start:'top 88%'}});
+    });
+  });
+
+  /* cursor + magnetic + tilt (desktop) */
+  if(fine){
+    html.classList.add('has-cursor');
+    var dot=document.querySelector('.cursor'), ring=document.querySelector('.cursor-ring');
+    var dx=gsap.quickTo(dot,'x',{duration:.12}), dy=gsap.quickTo(dot,'y',{duration:.12});
+    var rx=gsap.quickTo(ring,'x',{duration:.5,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.5,ease:'power3'});
+    addEventListener('mousemove',function(e){dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY)});
+    document.querySelectorAll('[data-cursor]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ring.classList.add('is-big')});
+      el.addEventListener('mouseleave',function(){ring.classList.remove('is-big')});
+      el.addEventListener('click',function(){var b=el.closest('.dish');var a=b?b.querySelector('[data-wa]'):document.querySelector('.hero [data-wa]');if(a)window.open(a.href,'_blank','noopener')});
+      el.style.cursor='pointer';
+    });
+    document.querySelectorAll('a,button').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ring.classList.add('is-link')});
+      el.addEventListener('mouseleave',function(){ring.classList.remove('is-link')});
+    });
+    document.querySelectorAll('.magnetic').forEach(function(el){
+      var mx=gsap.quickTo(el,'x',{duration:.6,ease:'elastic.out(1,.4)'}), my=gsap.quickTo(el,'y',{duration:.6,ease:'elastic.out(1,.4)'});
+      el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();mx((e.clientX-r.left-r.width/2)*.3);my((e.clientY-r.top-r.height/2)*.4)});
+      el.addEventListener('mouseleave',function(){mx(0);my(0)});
+    });
+    var pc=document.querySelector('.poster-card'), pi=pc.querySelector('img');
+    pc.addEventListener('mousemove',function(e){var r=pc.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pi.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) scale(1.02)'});
+    pc.addEventListener('mouseleave',function(){pi.style.transform=''});
+  }
+
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+});
 </script>
 </body>
 </html>
