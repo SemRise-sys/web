@@ -509,6 +509,12 @@ footer .ptn{position:absolute;inset:0;opacity:.6}
 .dish.in:hover .dish-media img{transform:scale(1.08);transition-delay:0s}
 .dish-media{background:#140607}
 html{overflow-x:clip}
+
+/* ===== Bordo scroll parallax (ImageReveal): img 116% tinggi, geser -8%..+8% saat melintasi layar ===== */
+.gq .bg,.pw .bg{inset:0;overflow:hidden}
+.media .main>img,.media .small img,.mcard .thumb img,.mcard .photo img,.dish-media img,.gq .bg img,.pw .bg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:translate}
+/* hero: lapisan 132% turun 0.45x tinggi hero saat digulir */
+.hero .bg{inset:auto;left:0;right:0;top:-32%;height:132%;will-change:transform}
 </style>
 </head>
 <body class="is-loading">
@@ -651,7 +657,7 @@ html{overflow-x:clip}
 
   <!-- QUOTE -->
   <section class="gq">
-    <div class="bg" data-px="0.18"><img src="img/hijau-chicken.jpg" alt=""></div>
+    <div class="bg"><img src="img/hijau-chicken.jpg" alt=""></div>
     <div class="shade"></div>
     <div class="q">
       <span class="qs ap" style="--y:60px">Ahlan wa Sahlan</span>
@@ -726,7 +732,7 @@ html{overflow-x:clip}
     <div class="glow"></div>
     <span class="orb" style="left:-190px;top:1030px;width:380px;height:380px"></span>
     <span class="orb" style="right:-410px;top:190px;width:820px;height:820px"></span>
-    <div class="pw"><div class="bg" data-px="0.15"><img src="img/jayjid.jpg" alt="Paket Combo Jayyid Jiddan"></div><div class="sh"></div></div>
+    <div class="pw"><div class="bg"><img src="img/jayjid.jpg" alt="Paket Combo Jayyid Jiddan"></div><div class="sh"></div></div>
     <div class="card ap" style="--y:24px">
       <svg class="cart" viewBox="0 0 500 640" preserveAspectRatio="none" aria-hidden="true">
         <path d="M60 0H440Q440 34 474 34H500V200Q474 218 474 250V390Q474 422 500 440V606H474Q440 606 440 640H60Q60 606 26 606H0V440Q26 422 26 390V250Q26 218 0 200V34H26Q60 34 60 0Z" fill="#f4e4d6"/>
@@ -1063,6 +1069,7 @@ html{overflow-x:clip}
                     </div></article>`;
             });
             if (window.__observeDishes) window.__observeDishes();
+            if (window.__scanParallax) window.__scanParallax();
         }
         // Pencarian
         function handleSearch() {
@@ -2107,6 +2114,44 @@ html{overflow-x:clip}
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  /* ---------- Bordo: parallax gambar & hero (rumus persis dari Bordo) ---------- */
+  (() => {
+    if (reduce) return;
+    const sel = '.media .main>img,.media .small img,.mcard .thumb img,.mcard .photo img,.dish-media img,.gq .bg img,.pw .bg img';
+    const items = new Map();
+    const pio = new IntersectionObserver(es => es.forEach(e => { const it = items.get(e.target); if (it) it.active = e.isIntersecting; }), { rootMargin: '160px 0px' });
+    const scan = () => document.querySelectorAll(sel).forEach(im => {
+      const el = im.parentElement;
+      if (items.has(el) && items.get(el).im === im) return;
+      items.set(el, { im, active: true }); pio.observe(el);
+    });
+    scan(); window.__scanParallax = () => { scan(); req(); };
+    const hero = $('.hero .bg'), heroBox = $('.hero');
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = innerHeight;
+      items.forEach((it, el) => {
+        if (!el.isConnected) { items.delete(el); pio.unobserve(el); return; }
+        if (!it.active) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const t = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        it.im.style.translate = '0 ' + (r.height * (-0.08 + 0.16 * t)).toFixed(1) + 'px';
+      });
+      if (hero && heroBox) {
+        const y = scrollY, a = heroBox.offsetHeight, s = 0.45 * a;
+        const v = (Math.min(y, a + s) * s / (a + s)).toFixed(2);
+        if (hero.__v !== v) { hero.__v = v; hero.style.transform = `translate3d(0,${v}px,0)`; }
+      }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    if (window.__lenis) window.__lenis.on('scroll', req);
+    update();
+  })();
 
   /* ---------- Asap kursor (canvas 2D, putih sangat tipis) ---------- */
   const cv = $('#smoke');
