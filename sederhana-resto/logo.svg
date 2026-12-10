@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#5b1416"/>
+  <rect x="22" y="22" width="468" height="468" rx="78" fill="none" stroke="#d9a94f" stroke-width="6"/>
+  <!-- atap gonjong rumah gadang -->
+  <g fill="none" stroke="#d9a94f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 196 C140 190 160 150 176 112 C196 150 220 170 256 172 C292 170 316 150 336 112 C352 150 372 190 416 196"/>
+    <path d="M150 196 V232 M362 196 V232 M206 186 V232 M306 186 V232"/>
+    <path d="M122 232 H390"/>
+  </g>
+  <text x="256" y="356" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" fill="#f6ecd9">S</text>
+  <text x="256" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="10" fill="#d9a94f">SEDERHANA</text>
+</svg>
