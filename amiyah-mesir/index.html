@@ -588,7 +588,7 @@ footer{background:var(--sand);padding:22px 0;font-size:14px}
 </section>
 </main>
 
-<footer><div class="wrap">Tulisan latin memakai gaya Franco Mesir: 2 = hamzah/ق, 3 = ع, 7 = ح. Suara dibacakan dari tulisan Arab, jadi ikuti tulisan latin untuk logat Mesir (misalnya ق dibaca hamzah). Nomor darurat Mesir: polisi 122, ambulans 123, pemadam kebakaran 180.</div></footer>
+<footer><div class="wrap">Tulisan latin memakai gaya Franco Mesir: 2 = hamzah/ق, 3 = ع, 7 = ح. Suara dan terjemahan dibuat oleh AI; bila ragu, ikuti tulisan latin untuk logat Mesir (misalnya ق dibaca hamzah). Nomor darurat Mesir: polisi 122, ambulans 123, pemadam kebakaran 180.</div></footer>
 
 <dialog id="dlg" aria-label="Detail kata"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -680,6 +680,23 @@ function searchP(q){
 
 /* ---------- suara ---------- */
 let T = null, S = null, SIMG = false;
+/* Jembatan AI (Cloudflare Worker + Gemini) untuk versi web publik. */
+const API = 'https://amiyah-mesir.amiyah-mesir-worker.workers.dev';
+let API_OK = false, READY = new Set();
+const canAI = () => !!(S || API_OK);
+async function api(path, body){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch(API + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:ctl.signal});
+    const v = await r.json().catch(() => ({}));
+    if (!r.ok) throw {code: v.code || (r.status === 429 ? 'rate_limited' : 'api')};
+    return v;
+  } catch(e){ throw e && e.code ? e : {code:'net'}; }
+  finally { clearTimeout(tm); }
+}
+if (!window.claude && !/WORKERS/.test(API)){
+  fetch(API + '/health').then(r => r.json()).then(v => { if (Array.isArray(v && v.ready)) READY = new Set(v.ready); if (v && v.ai){ API_OK = true; refreshAI(); renderFoto(); if (location.hash === '#kamus' || !location.hash) renderDict(); } }).catch(() => {});
+}
 try { window.claude?.use?.('tts').then(t => { T = t; }).catch(()=>{}); } catch(e){}
 try { window.claude?.use?.('sample').then(async s => { S = s; if (s){ try { SIMG = !!(await s.limits())?.images; } catch(e){} } refreshAI(); renderFoto(); }).catch(()=>{}); } catch(e){}
 const toastEl = $('#toast'); let tt;
@@ -693,8 +710,38 @@ function browserSay(lines){
   ss.cancel();
   lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v; u.rate = .85; ss.speak(u); });
 }
+let ttsDown = false, unlocked = false;
+const audioEl = new Audio();
+/* iPhone/iPad hanya mengizinkan suara yang dimulai dari ketukan: buka kunci elemen audio sekali saat ketukan pertama. */
+function unlockAudio(){
+  if (unlocked) return; unlocked = true;
+  const n = 800, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, t) => [...t].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  audioEl.src = URL.createObjectURL(new Blob([b], {type:'audio/wav'})); audioEl.play().catch(() => {});
+}
+const ttsCache = new Map();
+async function apiAudio(t){
+  if (ttsCache.has(t)) return ttsCache.get(t);
+  const r = await fetch(API + '/tts?t=' + encodeURIComponent(t)).catch(() => { throw {code:'net'}; });
+  if (!r.ok){ const v = await r.json().catch(() => ({})); throw {code: v.code || 'api'}; }
+  if (!/audio/.test(r.headers.get('Content-Type') || '')) throw {code:'api'};
+  const u = URL.createObjectURL(await r.blob()); ttsCache.set(t, u); return u;
+}
+function playUrl(u){
+  return new Promise((ok, no) => { audioEl.pause(); audioEl.onended = ok; audioEl.onerror = no; audioEl.src = u; audioEl.play().catch(no); });
+}
+async function apiSay(lines){
+  try { for (const t of lines) await playUrl(await apiAudio(t)); }
+  catch(e){
+    if (e && e.code === 'rate_limited') toast('Terlalu cepat. Tunggu sebentar lalu coba lagi.');
+    else if (e && e.code === 'net') ttsDown = true;
+    browserSay(lines);
+  }
+}
 function speak(text){
-  const t = sayText(text);
+  const t = sayText(text).trim().slice(0, 300);
+  if (!T && READY.has(t) && !ttsDown){ unlockAudio(); apiSay([t]); return; }
   if (T){
     T.speak(t, {language:'ar-EG', rate:.9}).catch(e => {
       const c = e && e.code;
@@ -706,6 +753,8 @@ function speak(text){
   } else browserSay([t]);
 }
 function speakDialog(lines){
+  const ls = lines.map(x => sayText(x[1]).trim());
+  if (!T && !ttsDown && ls.every(x => READY.has(x))){ unlockAudio(); apiSay(ls); return; }
   if (T){
     T.speak(lines.map((x, k) => ({text:sayText(x[1]), voice: k % 2 ? 'airy' : 'rounded', language:'ar-EG'}))).catch(e => {
       if (e && e.code === 'viewer_stopped') return; if (e && e.code === 'not_granted') T = null; browserSay(lines.map(x => sayText(x[1])));
@@ -749,7 +798,7 @@ function renderDict(){
   const res = $('#res'), cnt = $('#count'), rf = $('#resf');
   if (q){
     const r = search(q), ps = searchP(q);
-    cnt.textContent = r.length ? `${r.length} kata cocok dengan “${q}”` : `Belum ada kata “${q}” di kamus.` + (S ? ' Coba terjemahkan dengan AI di atas.' : '');
+    cnt.textContent = r.length ? `${r.length} kata cocok dengan “${q}”` : `Belum ada kata “${q}” di kamus.` + (canAI() ? ' Coba terjemahkan dengan AI di atas.' : '');
     res.innerHTML = `<div class="grid">${r.slice(0, 120).map(card).join('')}</div>`;
     rf.innerHTML = ps.length ? `<div class="grp"><h3>Frasa yang memuat “${esc(q)}”</h3></div><div class="ph">${ps.map(phr).join('')}</div>` : '';
     return;
@@ -769,17 +818,17 @@ let deb; qEl.addEventListener('input', () => { clearTimeout(deb); $('#aires').in
 $('#sf').addEventListener('submit', e => { e.preventDefault(); renderDict(); });
 
 /* ---------- AI: terjemah ---------- */
-const FR = 'Tulisan latin memakai gaya Franco Mesir: 2 = hamzah (termasuk ق yang dibaca hamzah), 3 = ع, 7 = ح, kh = خ, gh = غ, sh = ش, g = ج, vokal panjang ditulis ganda (aa, ee, ii, oo, uu), vokal pendek e dan o seperti ucapan Kairo.';
+const FR = 'Tulisan latin memakai gaya Franco Mesir: 2 = hamzah (termasuk ق yang dibaca hamzah), 3 = ع, 7 = ح, kh = خ, gh = غ, sh = ش, g = ج, vokal panjang ditulis ganda (aa, ee, ii, oo, uu), vokal pendek e dan o seperti ucapan Kairo. Hamzah di awal kata tidak ditulis (ana, akl, eeh), ق yang dibaca hamzah ditulis 2 (2ahwa, 2awi). Contoh benar: أنا جعان قوي = ana ga3aan 2awi; عايز أروح = 3aayez aroo7; إزيك = ezzayyak; حاجة = 7aaga; فيه أكل إيه = fiih akl eeh. Periksa setiap huruf: ع selalu 3, ح selalu 7, خ selalu kh.';
 async function askJSON(prompt, opts){
   if (!S) throw {code:'none'};
   if (typeof S.json === 'function') return await S.json(prompt, opts);
   const r = await S(prompt, opts); const m = String(r.text || '').match(/\{[\s\S]*\}/); if (!m) throw {code:'parse'}; return JSON.parse(m[0]);
 }
-const aiErr = e => e && e.code === 'not_granted' ? 'Akses AI dimatikan untuk halaman ini.' : e && e.code === 'rate_limited' ? 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.' : 'AI belum bisa menjawab. Coba lagi.';
+const aiErr = e => { const c = e && e.code; return c === 'not_granted' ? 'Akses AI dimatikan untuk halaman ini.' : c === 'quota' ? 'Kuota AI gratis hari ini sudah habis. Coba lagi besok, kamus tetap bisa dipakai.' : c === 'rate_limited' ? 'Terlalu banyak permintaan. Tunggu satu menit lalu coba lagi.' : c === 'net' ? 'Koneksi internet bermasalah. Coba lagi.' : 'AI belum bisa menjawab. Coba lagi.'; };
 function refreshAI(){
   const q = qEl.value.trim(), box = $('#aibox');
-  if (!S || !q){ box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="ai"><p>Ingin terjemahan kalimat atau kata yang belum ada? Tanya Claude: <b>“${esc(q)}”</b> dalam Amiyah Mesir.</p><button class="btn pri" id="aigo">Terjemahkan dengan AI</button></div>`;
+  if (!canAI() || !q){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="ai"><p>Ingin terjemahan kalimat atau kata yang belum ada? Tanya AI: <b>“${esc(q)}”</b> dalam Amiyah Mesir.</p><button class="btn pri" id="aigo">Terjemahkan dengan AI</button></div>`;
 }
 function exHTML(list){
   return (Array.isArray(list) ? list : []).map(x => `<div class="ex"><div class="row"><div style="flex:1"><div class="ar" lang="ar">${esc(x.arab)}</div><div class="lt" style="color:var(--tq);font-weight:700">${esc(x.latin)}</div><div>${esc(x.indo)}</div></div><button class="ib" data-say="${esc(x.arab)}" aria-label="Dengar">${ico.spk}</button></div></div>`).join('');
@@ -787,7 +836,7 @@ function exHTML(list){
 let lastAI = null;
 async function translateAI(q){
   const out = $('#aires');
-  out.innerHTML = `<div class="aires"><span class="spin"></span> Claude sedang menerjemahkan “${esc(q)}”…</div>`;
+  out.innerHTML = `<div class="aires"><span class="spin"></span> AI sedang menerjemahkan “${esc(q)}”…</div>`;
   const prompt = `Kamu guru bahasa Arab Amiyah Mesir (dialek Kairo) untuk penutur Bahasa Indonesia.
 Masukan dari murid: """${q}"""
 Jika masukan berbahasa Indonesia (kata atau kalimat), terjemahkan ke Amiyah Mesir sehari-hari yang alami (BUKAN Fusha). Jika masukan berupa bahasa Arab atau tulisan latin Arab, jelaskan artinya dalam Bahasa Indonesia dan beri bentuk Amiyah-nya.
@@ -796,15 +845,16 @@ Jika bentuk berbeda untuk lawan bicara laki-laki/perempuan, tulis keduanya dipis
 Balas HANYA JSON tanpa teks lain:
 {"arab":"tulisan Arab Amiyah","latin":"tulisan latin","indo":"arti dalam Bahasa Indonesia","emoji":"satu emoji yang menggambarkan, atau kosong","catatan":"catatan singkat Bahasa Indonesia: bentuk laki-laki/perempuan/jamak, beda dengan Fusha, kapan dipakai","contoh":[{"arab":"...","latin":"...","indo":"..."},{"arab":"...","latin":"...","indo":"..."}]}`;
   try {
-    const v = await askJSON(prompt, {modelTier:'default'});
+    const v = S ? await askJSON(prompt, {modelTier:'default'}) : await api('/translate', {q});
     lastAI = {i: String(v.indo || q), a: String(v.arab || ''), l: String(v.latin || ''), p: isEmoji(String(v.emoji || '')) ? String(v.emoji) : '', n: String(v.catatan || '')};
-    out.innerHTML = `<div class="aires"><p class="small">Jawaban Claude (AI), periksa ulang bila ragu.</p><div class="row">
+    out.innerHTML = `<div class="aires"><p class="small">Jawaban ${S ? 'Claude' : 'Gemini'} (AI), periksa ulang bila ragu.</p><div class="row">
       <div class="pic" aria-hidden="true">${pic({p:lastAI.p, a:lastAI.a || '؟'})}</div>
       <div style="flex:1 1 220px"><div class="ar" lang="ar">${esc(lastAI.a)}</div><div style="color:var(--tq);font-weight:800;font-size:18px">${esc(lastAI.l)}</div><div style="font-weight:700">${esc(lastAI.i)}</div></div>
       <button class="ib" data-say="${esc(lastAI.a)}" aria-label="Dengar">${ico.spk}</button></div>
       ${lastAI.n ? `<p class="small" style="margin-top:8px">${esc(lastAI.n)}</p>` : ''}${exHTML(v.contoh)}
       <div class="row" style="margin-top:12px"><button class="btn" data-addai="1">Tambah ke “Kata saya”</button></div></div>`;
   } catch(e){ out.innerHTML = `<div class="aires"><p class="err">${esc(aiErr(e))}</p></div>`; if (e && e.code === 'not_granted'){ S = null; refreshAI(); } }
+
 }
 function addMine(w){
   if (!w || !w.a) return;
@@ -824,16 +874,16 @@ function openWord(id){
   <button class="btn" data-fav="${esc(w.id)}">${favs.has(w.id) ? 'Hapus simpanan' : 'Simpan'}</button>
   <button class="btn" data-known="${esc(w.id)}">${known.has(w.id) ? 'Tandai belum hafal' : 'Tandai hafal'}</button>
   ${w.cat === 'mine' ? `<button class="btn" data-delmine="${esc(w.id)}">Hapus dari kamus saya</button>` : ''}
-  ${S ? `<button class="btn" data-ex="1">Contoh kalimat (AI)</button>` : ''}</div>
+  ${canAI() ? `<button class="btn" data-ex="1">Contoh kalimat (AI)</button>` : ''}</div>
   <div id="dai"></div></div>`;
   if (!dlg.open) { try { dlg.showModal(); } catch(e){ dlg.setAttribute('open',''); } }
 }
 async function examples(w){
   const box = $('#dai'); box.innerHTML = `<p><span class="spin"></span> Membuat contoh kalimat…</p>`;
   try {
-    const v = await askJSON(`Kamu guru Amiyah Mesir (dialek Kairo) untuk orang Indonesia. Buat 3 contoh kalimat sehari-hari yang alami memakai kata "${w.a}" (${w.l}) yang berarti "${w.i}". ${FR}
+    const v = !S ? await api('/examples', {a:w.a, l:w.l, i:w.i}) : await askJSON(`Kamu guru Amiyah Mesir (dialek Kairo) untuk orang Indonesia. Buat 3 contoh kalimat sehari-hari yang alami memakai kata "${w.a}" (${w.l}) yang berarti "${w.i}". ${FR}
 Balas HANYA JSON: {"contoh":[{"arab":"...","latin":"...","indo":"..."}],"tips":"satu tips singkat Bahasa Indonesia tentang pemakaian kata ini"}`, {modelTier:'quick'});
-    box.innerHTML = exHTML(v.contoh) + (v.tips ? `<p class="small" style="margin-top:8px">${esc(v.tips)}</p>` : '') + `<p class="small">Dibuat oleh Claude (AI).</p>`;
+    box.innerHTML = exHTML(v.contoh) + (v.tips ? `<p class="small" style="margin-top:8px">${esc(v.tips)}</p>` : '') + `<p class="small">Dibuat oleh ${S ? 'Claude' : 'Gemini'} (AI).</p>`;
   } catch(e){ box.innerHTML = `<p class="err">${esc(aiErr(e))}</p>`; }
 }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -940,6 +990,10 @@ $('#preset').addEventListener('click', e => {
 function renderFoto(){
   const out = $('#fout');
   if (out.dataset.busy || out.dataset.res) return;
+  if (API_OK && !(S && SIMG)){
+    out.innerHTML = `<div class="tip"><b>Siap mengenali foto dengan AI.</b> Coba foto makanan di meja, isi dapur, papan nama toko, atau menu restoran. Beberapa benda sekaligus dan tulisan Arab di foto juga dikenali.</div>`;
+    return;
+  }
   if (S && SIMG){
     $('#flead').textContent = 'Unggah atau tempel foto benda, makanan, papan jalan, atau menu. Claude mengenali isinya lalu memberi nama Amiyah Mesir, cara baca, dan contoh kalimat. Tulisan Arab di foto juga diterjemahkan.';
     out.innerHTML = `<div class="tip"><b>Siap mengenali foto.</b> Coba foto makanan di meja, isi dapur, papan nama toko, atau menu restoran. Hasilnya muncul di sini.</div>`;
@@ -1030,40 +1084,50 @@ async function localRecognize(file, out){
     <div class="grid">${hits.map(h => card(h.w)).join('')}</div>
     <p class="small" style="margin-top:10px">Yakin ${Math.round(best.pr * 100)}% untuk tebakan pertama. Ketuk kartu untuk detail, ketuk speaker untuk mendengar. Dikenali di perangkat Anda, foto tidak diunggah.</p>`;
 }
+const toB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+function showPhoto(v, out, who){
+  const items = Array.isArray(v.benda) ? v.benda : [];
+  fotoItems = items.map(x => ({i:String(x.indo || ''), a:String(x.arab || ''), l:String(x.latin || ''), p: isEmoji(String(x.emoji || '')) ? String(x.emoji) : '', n:String(x.catatan || '')})).filter(x => x.a);
+  const texts = Array.isArray(v.teks) ? v.teks.filter(x => x && x.asli) : [];
+  const k = v.kalimat && v.kalimat.arab ? v.kalimat : null;
+  out.dataset.res = '1';
+  out.innerHTML = `${v.ringkas ? `<p style="font-weight:700;font-size:18px">${esc(v.ringkas)}</p>` : ''}
+    <div class="found">${fotoItems.map((x, j) => { const hit = search(x.i)[0]; return `<div class="fi"><div class="ar" lang="ar">${x.p ? esc(x.p) + ' ' : ''}${esc(x.a)}</div><div class="lt">${esc(x.l)}</div>
+      <div class="act"><button class="ib" data-say="${esc(x.a)}" aria-label="Dengar">${ico.spk}</button><button class="ib" data-addfoto="${j}" aria-label="Tambah ke Kata saya">${ico.star}</button></div>
+      <div><b>${esc(x.i)}</b>${x.n ? ` <span class="small">· ${esc(x.n)}</span>` : ''}</div>
+      ${hit && norm(hit.i).split(/\s*\/\s*/).includes(norm(x.i)) ? `<div><a href="#" data-open="${esc(hit.id)}" class="small">Lihat di kamus: ${esc(hit.a)}</a></div>` : ''}</div>`; }).join('')}</div>
+    ${texts.length ? `<h3 style="margin-top:18px">Tulisan di foto</h3>${exHTML(texts.map(t => ({arab:t.asli, latin:t.latin, indo:t.indo})))}` : ''}
+    ${k ? `<h3 style="margin-top:18px">Contoh kalimat</h3>${exHTML([k])}` : ''}
+    <p class="small" style="margin-top:12px">Dikenali oleh ${who} (AI). Bintang = simpan ke “Kata saya”.</p>`;
+  if (!fotoItems.length && !texts.length) out.innerHTML = `<div class="tip"><b>Belum ada benda yang dikenali.</b> Coba foto yang lebih terang dan lebih dekat.</div>`;
+}
 async function handleFile(file){
   if (!file || !/^image\//.test(file.type)){ toast('Pilih file gambar (JPG, PNG, WebP).'); return; }
   const prev = $('#prev'); prev.src = URL.createObjectURL(file); prev.hidden = false;
   const out = $('#fout');
-  if (!S || !SIMG){
-    out.dataset.busy = '1'; delete out.dataset.res;
-    try { await localRecognize(file, out); }
+  out.dataset.busy = '1'; delete out.dataset.res;
+  const local = async note => {
+    try { await localRecognize(file, out); if (note) out.insertAdjacentHTML('afterbegin', `<p class="small">${esc(note)}</p>`); }
     catch(e){ out.innerHTML = `<div class="tip"><b>Pengenal gambar gagal dimuat.</b> Periksa koneksi internet lalu coba lagi. Sementara itu, cari benda tersebut di <a href="#kamus">Kamus</a> lewat gambarnya.</div>`; }
-    delete out.dataset.busy; return;
-  }
-  out.dataset.busy = '1';
-  out.innerHTML = `<div class="aires"><span class="spin"></span> Claude sedang melihat foto Anda…</div>`;
+  };
   try {
-    const blob = await shrink(file);
-    const v = await askJSON(`Kamu guru bahasa Arab Amiyah Mesir (dialek Kairo) untuk penutur Bahasa Indonesia. Lihat foto ini.
+    if (S && SIMG){
+      out.innerHTML = `<div class="aires"><span class="spin"></span> Claude sedang melihat foto Anda…</div>`;
+      const blob = await shrink(file);
+      const v = await askJSON(`Kamu guru bahasa Arab Amiyah Mesir (dialek Kairo) untuk penutur Bahasa Indonesia. Lihat foto ini.
 1) Sebutkan benda atau hal utama yang terlihat (maksimal 6, yang paling menonjol dulu). Untuk masing-masing beri nama dalam Amiyah Mesir sehari-hari (BUKAN Fusha).
 2) Jika ada tulisan Arab di foto (papan, menu, kemasan), salin dan terjemahkan.
 3) Buat satu kalimat sederhana Amiyah tentang foto ini.
 ${FR}
 Balas HANYA JSON tanpa teks lain:
 {"ringkas":"satu kalimat Bahasa Indonesia tentang isi foto","benda":[{"indo":"nama Indonesia","arab":"tulisan Arab Amiyah","latin":"tulisan latin","emoji":"satu emoji atau kosong","catatan":"jamak / bentuk lain, singkat"}],"teks":[{"asli":"tulisan Arab di foto","latin":"cara baca","indo":"arti"}],"kalimat":{"arab":"...","latin":"...","indo":"..."}}`, {images:[blob], modelTier:'default'});
-    const items = Array.isArray(v.benda) ? v.benda : [];
-    fotoItems = items.map(x => ({i:String(x.indo || ''), a:String(x.arab || ''), l:String(x.latin || ''), p: isEmoji(String(x.emoji || '')) ? String(x.emoji) : '', n:String(x.catatan || '')}));
-    const texts = Array.isArray(v.teks) ? v.teks.filter(x => x && x.asli) : [];
-    const k = v.kalimat && v.kalimat.arab ? v.kalimat : null;
-    out.dataset.res = '1';
-    out.innerHTML = `${v.ringkas ? `<p style="font-weight:700;font-size:18px">${esc(v.ringkas)}</p>` : ''}
-      <div class="found">${fotoItems.map((x, j) => { const hit = search(x.i)[0]; return `<div class="fi"><div class="ar" lang="ar">${x.p ? esc(x.p) + ' ' : ''}${esc(x.a)}</div><div class="lt">${esc(x.l)}</div>
-        <div class="act"><button class="ib" data-say="${esc(x.a)}" aria-label="Dengar">${ico.spk}</button><button class="ib" data-addfoto="${j}" aria-label="Tambah ke Kata saya">${ico.star}</button></div>
-        <div><b>${esc(x.i)}</b>${x.n ? ` <span class="small">· ${esc(x.n)}</span>` : ''}</div>
-        ${hit && norm(hit.i).split(/\s*\/\s*/).includes(norm(x.i)) ? `<div><a href="#" data-open="${esc(hit.id)}" class="small">Lihat di kamus: ${esc(hit.a)}</a></div>` : ''}</div>`; }).join('')}</div>
-      ${texts.length ? `<h3 style="margin-top:18px">Tulisan di foto</h3>${exHTML(texts.map(t => ({arab:t.asli, latin:t.latin, indo:t.indo})))}` : ''}
-      ${k ? `<h3 style="margin-top:18px">Contoh kalimat</h3>${exHTML([k])}` : ''}
-      <p class="small" style="margin-top:12px">Dikenali oleh Claude (AI). Bintang = simpan ke “Kata saya”.</p>`;
+      showPhoto(v, out, 'Claude');
+    } else if (API_OK){
+      out.innerHTML = `<div class="aires"><span class="spin"></span> AI sedang melihat foto Anda…</div>`;
+      const blob = await shrink(file);
+      try { showPhoto(await api('/photo', {image: await toB64(blob), mime: blob.type || 'image/jpeg'}), out, 'Gemini'); }
+      catch(e){ await local(aiErr(e) + ' Memakai pengenal di perangkat.'); }
+    } else await local('');
   } catch(e){ out.innerHTML = `<div class="aires"><p class="err">${esc(aiErr(e))}</p></div>`; }
   delete out.dataset.busy;
 }

@@ -1,0 +1,39 @@
+name = "amiyah-mesir"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://semrise-sys.github.io,http://localhost:8765"
+TEXT_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.6-flash"
+TTS_MODEL = "gemini-3.8-flash-lite-tts"
+# Kuota gratis: 10 suara per hari per model. Dipakai untuk merekam kata bawaan secara bertahap.
+TTS_MODELS = "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts"
+TTS_LIVE = "0"
+FILL_PER_RUN = "2"
+MODEL_TIMEOUT_MS = "25000"
+TTS_VOICE = "ar-eg-csagent-2"
+TTS_STYLE = ""
+THINKING = "low"
+DEBUG = "0"
+
+[triggers]
+crons = ["7 * * * *"]
+
+# Batas per alamat IP per menit
+[[ratelimits]]
+name = "AI_LIMIT"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 8
+  period = 60
+
+[[ratelimits]]
+name = "TTS_LIMIT"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[kv_namespaces]]
+binding = "AUDIO"
+id = "ea5272d89085404997c4dc7f4bffcfe2"
