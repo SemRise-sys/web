@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Amiyah Mesir</title>
+<meta name="claude:search" content="Aplikasi belajar bahasa Arab Amiyah Mesir untuk penutur Indonesia: kamus bergambar yang bisa dicari dengan kata Indonesia, tulisan latin, atau huruf Arab, ratusan frasa sehari-hari, dialog, dan pelajaran tata bahasa. Ada kartu hafalan, kuis tebak gambar, dan fitur foto yang mengenali benda lalu memberi namanya dalam Arab Mesir. Mirip kamus saku bergambar dan aplikasi kosakata.">
+<meta name="description" content="Belajar bahasa Arab Amiyah Mesir dari Bahasa Indonesia: kamus bergambar 600+ kata, frasa sehari-hari, dialog, tata bahasa, kuis, dan pengenal foto.">
+<meta property="og:title" content="Belajar Amiyah Mesir">
+<meta property="og:description" content="Kamus bergambar Arab Mesir untuk penutur Indonesia, lengkap dengan frasa, tata bahasa, kuis, dan pengenal foto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3c34f'/%3E%3Cpath d='M8 50 32 16l24 34z' fill='%23f7d98c'/%3E%3Cpath d='M32 16l24 34H40z' fill='%23c98a25'/%3E%3Crect y='50' width='64' height='14' fill='%230a7a7b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110b);--ink:light-dark(#1d160b,#f6ecd6);--mut:light-dark(#6e5f45,#bcab8b);
+--sand:light-dark(#f3c34f,#33270f);--sand2:light-dark(#fdf1d3,#261d0f);--card:light-dark(#ffffff,#1c160e);
+--line:light-dark(#ecdfc4,#3b3020);--tq:light-dark(#0a7a7b,#4cc9c1);--tqi:light-dark(#ffffff,#06201f);
+--tqs:light-dark(#dff3f2,#10302e);--red:light-dark(#c63d27,#ff8266);--reds:light-dark(#fde5df,#3a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,"Plus Jakarta Sans",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}
+p{margin:.4em 0}
+a{color:var(--tq)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.ar{font-family:Cairo,"Noto Naskh Arabic",Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.scroll{overflow-x:auto}
+/* header */
+.top{background:var(--sand);position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:end;padding-top:clamp(20px,4vw,40px)}
+.brand h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+.brand .sub{font-size:clamp(26px,4vw,40px);color:var(--ink);opacity:.85;margin:.1em 0 .2em}
+.brand p{max-width:34em;font-size:16px}
+.scene{width:100%;height:auto;display:block;max-height:190px;align-self:end}
+.scene .sun{fill:light-dark(#fff6d8,#f3e3b0)}.scene .dune{fill:light-dark(#e7ab3b,#4a3815)}.scene .py1{fill:light-dark(#f7d98c,#7a6230)}.scene .py2{fill:light-dark(#c98a25,#4d3a17)}
+.scene .trunk{stroke:light-dark(#7a4f1c,#a07a45);stroke-width:6;fill:none;stroke-linecap:round}.scene .frond{stroke:light-dark(#2f7a46,#5fb07a);stroke-width:7;fill:none;stroke-linecap:round}
+.scene .nile{fill:var(--tq)}.scene .wave{stroke:light-dark(#bfeeea,#0d4b48);stroke-width:3;fill:none;stroke-linecap:round}.scene .sail{fill:light-dark(#fffaf0,#e8dcc0)}.scene .hull{fill:light-dark(#5a3a17,#2a1c0c)}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.scene{max-height:120px;order:-1;margin-bottom:-8px}}
+nav.tabs{display:flex;gap:6px;padding:14px 0 16px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--ink)}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--sand)}
+@media(min-width:900px){.navband{position:sticky;top:0;z-index:5;background:var(--sand)}}
+/* views */
+.view{display:none;padding-block:clamp(20px,3vw,36px) 64px}
+.view.on{display:block}
+.lead{color:var(--mut);margin:.3em 0 1em}
+/* search */
+.sbar{display:flex;gap:10px;flex-wrap:wrap}
+.sbar .field{flex:1 1 280px;position:relative}
+.sbar input{width:100%;height:58px;border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:0 16px 0 50px;font-size:18px}
+.sbar .field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;opacity:.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--tq);border-color:var(--tq);color:var(--tqi)}
+.btn.big{height:58px;padding-inline:20px}
+.btn svg{width:20px;height:20px}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:8px;padding:14px 0 6px}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip small{opacity:.65;margin-left:4px}
+.meta{color:var(--mut);font-size:14px;margin:8px 0 12px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:center}
+.card:hover{border-color:var(--ink)}
+.pic{background:var(--sand2);height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;line-height:1}
+.pic .num{font:800 40px/1 Cairo,sans-serif}
+.pic .east{font:700 20px/1.2 Cairo,sans-serif;opacity:.7}
+.pic .txt{font:800 28px/1 Cairo,sans-serif}
+.pic .pl{font:800 44px/1 Cairo,sans-serif;color:var(--tq)}
+.card .ar{font-size:24px;padding:8px 10px 0;line-height:1.35}
+.card .lt{color:var(--tq);font-weight:700;font-size:15px;padding:0 10px}
+.card .id{font-weight:600;font-size:15px;padding:2px 10px 4px;flex:1}
+.act{display:flex;justify-content:center;align-items:center;gap:4px;padding:0 6px 6px}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.ib:hover{background:var(--sand2)}
+.ib svg{width:22px;height:22px}
+.ib.on{color:var(--red)}
+.ib.on svg{fill:currentColor}
+.ok{font-size:13px;font-weight:700;color:var(--tq);background:var(--tqs);border-radius:999px;padding:2px 8px}
+.grp{margin:28px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grp span{color:var(--mut);font-size:14px}
+/* AI box */
+.ai{border:2px solid var(--tq);background:var(--tqs);border-radius:18px;padding:14px 16px;margin:6px 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ai p{margin:0;flex:1 1 240px}
+.aires{border:2px solid var(--tq);border-radius:18px;padding:16px;margin:0 0 18px;background:var(--card)}
+.aires .ar{font-size:30px}
+.aires .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.aires .pic{width:88px;height:88px;border-radius:14px;flex:none}
+.ex{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
+.ex .ar{font-size:21px}
+.small{font-size:14px;color:var(--mut)}
+.err{color:var(--red);font-weight:600}
+/* phrases */
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.pr{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.pr .ar{font-size:22px;text-align:right;grid-column:1/-1;line-height:1.4}
+.pr .lt{color:var(--tq);font-weight:700}
+.pr .id{font-weight:600}
+.pr .nt{font-size:14px;color:var(--mut);grid-column:1/-1}
+.pr .ib{grid-row:2/4;grid-column:2}
+.dlg{background:var(--sand2);border-radius:20px;padding:16px;display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.ln .who{font-weight:800;font-size:14px;background:var(--sand);border-radius:999px;padding:4px 10px}
+.ln:nth-child(even) .who{background:var(--tq);color:var(--tqi)}
+.ln .ar{font-size:20px;text-align:right}
+.ln .lt{color:var(--tq);font-weight:700;font-size:15px}
+.ln .id{font-size:15px}
+.secnav{display:flex;gap:8px;flex-wrap:nowrap;padding:4px 0 10px}
+.secnav a{flex:none;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);min-height:44px;display:flex;align-items:center}
+/* lessons */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin:10px 0 28px;border-radius:18px;overflow:hidden}
+.plan div{background:var(--sand);padding:16px;border-right:2px solid var(--bg)}
+.plan div:nth-child(2){background:light-dark(#f7d27a,#3d2f14)}
+.plan div:nth-child(3){background:light-dark(#fae0a3,#46361a)}
+.plan div:nth-child(4){background:var(--tq);color:var(--tqi)}
+.plan b{display:block;font-family:Cairo,sans-serif;font-size:20px}
+.lesson{border-top:2px solid var(--line);padding:26px 0 8px}
+.lesson h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:6px}
+.lesson .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td.ar{font-size:20px;text-align:right;cursor:pointer;white-space:nowrap}
+td.ar:hover{color:var(--tq)}
+td.lt{color:var(--tq);font-weight:700}
+.tip{background:var(--tqs);border-radius:14px;padding:12px 16px;margin:10px 0}
+.key{font:800 22px Cairo,sans-serif;color:var(--tq)}
+/* practice */
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+select{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 10px;font-size:16px}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px}
+label.ck input{width:20px;height:20px}
+.flash{background:var(--sand2);border-radius:20px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:6px;cursor:pointer}
+.flash .pic{background:transparent;height:auto;font-size:96px}
+.flash .pic .num{font-size:72px}
+.flash .ar{font-size:40px;line-height:1.3}
+.flash .lt{color:var(--tq);font-weight:800;font-size:20px}
+.flash .id{font-weight:700;font-size:22px}
+.flash .hint{font-size:14px;color:var(--mut);margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .btn{flex:1 1 120px}
+.cnt{font-weight:700;color:var(--mut)}
+.q{background:var(--sand2);border-radius:20px;padding:18px;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.q .pic{background:transparent;height:auto;font-size:88px}
+.q .ar{font-size:38px}
+.q .big{font-size:26px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px;min-height:64px;text-align:center}
+.opt .ar{font-size:22px;display:block}
+.opt small{color:var(--tq);font-weight:700;font-size:14px}
+.opt.good{border-color:var(--tq);background:var(--tqs)}
+.opt.bad{border-color:var(--red);background:var(--reds)}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.score b{font:800 34px/1 Cairo,sans-serif}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--tq)}
+.bar span:last-child{text-align:right;color:var(--mut)}
+.total{font:800 clamp(40px,6vw,64px)/1 Cairo,sans-serif}
+/* photo */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:3px dashed var(--ink);border-radius:24px;background:var(--sand2);min-height:260px;padding:24px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--tq);background:var(--tqs)}
+.drop svg{width:64px;height:64px}
+.drop b{font-size:20px}
+.fotobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
+.prev{width:100%;border-radius:20px;display:block;max-height:420px;object-fit:contain;background:var(--sand2)}
+.found{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.fi .ar{font-size:26px;text-align:right;grid-column:1/-1}
+.fi .lt{color:var(--tq);font-weight:700}
+.fi .act{grid-row:2/5;grid-column:2;padding:0;flex-direction:column}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--tq);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+/* dialog */
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100% - 24px));background:var(--card);color:var(--ink);max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dhead{background:var(--sand2);display:flex;flex-direction:column;align-items:center;padding:28px 16px 16px;position:relative}
+.dhead .pic{background:transparent;height:auto;font-size:96px}
+.dhead .x{position:absolute;right:8px;top:8px}
+.dbody{padding:16px 20px 20px;text-align:center}
+.dbody .ar{font-size:40px;line-height:1.3}
+.dbody .lt{color:var(--tq);font-weight:800;font-size:20px}
+.dbody .id{font-size:20px;font-weight:700}
+.dbody .nt{background:var(--sand2);border-radius:12px;padding:10px 12px;margin-top:10px;text-align:left}
+.dbody .row{justify-content:center;margin-top:14px}
+#dai{text-align:left}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100% - 32px)}
+#toast.show{opacity:1}
+footer{background:var(--sand);padding:22px 0;font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}td.ar{font-size:18px;white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font:600 13px "Plus Jakarta Sans",sans-serif;direction:ltr}.stack td.ar{text-align:start;white-space:normal}.stack td:empty{display:none}.opts{grid-template-columns:1fr}.ln{grid-template-columns:minmax(0,1fr) auto}.ln .who{grid-column:1/-1;justify-self:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hero">
+    <div class="brand">
+      <h1>Belajar Amiyah Mesir</h1>
+      <div class="sub ar" lang="ar">عامية مصرية</div>
+      <p>Kamus bergambar Arab Mesir untuk penutur Indonesia: cari pakai kata Indonesia, foto bendanya, dengarkan, lalu latih sampai hafal.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 360 190" aria-hidden="true">
+      <circle class="sun" cx="268" cy="58" r="30"/>
+      <path class="dune" d="M0 150 C80 140 160 146 360 138 L360 190 L0 190Z"/>
+      <path class="py1" d="M150 150 L222 62 L294 150Z"/><path class="py2" d="M222 62 L294 150 L246 150Z"/>
+      <path class="py1" d="M262 150 L306 98 L350 150Z"/><path class="py2" d="M306 98 L350 150 L322 150Z"/>
+      <path class="py1" d="M96 150 L130 112 L164 150Z"/><path class="py2" d="M130 112 L164 150 L142 150Z"/>
+      <path class="trunk" d="M40 152 C44 120 50 100 58 84"/>
+      <path class="frond" d="M58 84 C40 72 22 76 12 90 M58 84 C48 64 32 58 18 62 M58 84 C66 64 84 58 98 66 M58 84 C76 76 92 82 100 96 M58 84 C58 66 64 54 74 48"/>
+      <path class="nile" d="M0 168 C60 160 120 174 180 166 C240 158 300 172 360 164 L360 190 L0 190Z"/>
+      <path class="wave" d="M30 176 C60 172 80 178 110 175 M200 178 C230 174 260 180 290 176"/>
+      <path class="sail" d="M176 160 L186 140 L190 160Z"/><path class="hull" d="M168 162 L200 162 L196 168 L172 168Z"/>
+    </svg>
+  </div>
+  <div class="navband"><nav class="tabs wrap scroll" aria-label="Bagian">
+    <a href="#kamus">Kamus</a><a href="#foto">Foto → kata</a><a href="#frasa">Frasa &amp; dialog</a><a href="#tata-bahasa">Tata bahasa</a><a href="#latihan">Latihan</a>
+  </nav></div>
+</header>
+
+<main class="wrap">
+<!-- KAMUS -->
+<section id="v-kamus" class="view">
+  <form class="sbar" id="sf" role="search">
+    <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Cari: rumah, makan, mahal, ezzayyak, بيت …" aria-label="Cari kata"></div>
+    <a class="btn pri big" href="#foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Cari pakai foto</a>
+  </form>
+  <div class="chips scroll" id="cats" aria-label="Kategori"></div>
+  <div id="aibox"></div>
+  <div id="aires"></div>
+  <p class="meta" id="count"></p>
+  <div id="res"></div>
+  <div id="resf"></div>
+</section>
+
+<!-- FOTO -->
+<section id="v-foto" class="view">
+  <h2>Foto → langsung tahu bahasa Arabnya</h2>
+  <p class="lead" id="flead">Unggah, potret, atau tempel foto sebuah benda: buah, sayur, hewan, perabot, kendaraan, pakaian. Aplikasi mengenali bendanya lalu menunjukkan kata Arab Mesirnya, cara baca, dan suaranya.</p>
+  <div class="fotobox">
+    <div>
+      <label class="drop" id="drop" for="file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <b>Pilih foto atau ambil dengan kamera</b>
+        <span class="small">Bisa juga seret foto ke sini atau tempel (Ctrl/⌘ + V)</span>
+        <span class="btn pri">Pilih foto</span>
+      </label>
+      <input id="file" type="file" accept="image/*" hidden>
+      <img id="prev" class="prev" alt="Foto yang diunggah" hidden>
+    </div>
+    <div id="fout"><div class="tip"><b>Tanpa foto?</b> Buka <a href="#kamus">Kamus</a>: setiap kata punya gambar, jadi Anda bisa mencari dengan melihat gambarnya. Atau main <a href="#latihan">kuis tebak gambar</a>.</div></div>
+  </div>
+</section>
+
+<!-- FRASA -->
+<section id="v-frasa" class="view">
+  <h2>Frasa sehari-hari &amp; dialog</h2>
+  <p class="lead">Kalimat siap pakai di Mesir. Tombol speaker membacakan tulisan Arabnya. Bentuk "lk / pr" artinya diucapkan ke laki-laki / perempuan.</p>
+  <div class="secnav scroll" id="fnav"></div>
+  <div id="flist"></div>
+</section>
+
+<!-- TATA BAHASA -->
+<section id="v-tata-bahasa" class="view">
+  <h2>Tata bahasa Amiyah dalam 12 pelajaran</h2>
+  <p class="lead">Ketuk tulisan Arab di tabel untuk mendengarnya. Urutan di bawah adalah jalur belajar empat minggu.</p>
+  <div class="plan">
+    <div><b>Minggu 1</b>Bunyi khas Mesir, sapaan, angka 1–20, kata ganti.</div>
+    <div><b>Minggu 2</b>Kata tanya, kepemilikan, ini/itu, makanan &amp; belanja.</div>
+    <div><b>Minggu 3</b>Kata kerja lampau &amp; sekarang, kalimat negatif.</div>
+    <div><b>Minggu 4</b>Masa depan, perintah, jam &amp; harga, dialog lengkap.</div>
+  </div>
+  <div class="secnav scroll" id="lnav"></div>
+
+  <article class="lesson" id="l1"><h3>1. Bunyi &amp; huruf khas Mesir</h3>
+    <p>Amiyah Mesir ditulis dengan huruf Arab biasa, tetapi beberapa huruf dibaca berbeda dari Fusha (Arab baku). Di aplikasi ini tulisan latin memakai gaya <b>Franco</b> yang dipakai orang Mesir saat chatting.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Huruf</th><th>Di Mesir dibaca</th><th>Contoh</th></tr></thead><tbody>
+        <tr><td class="ar">ق</td><td>hamzah (2), seperti jeda di "ma'af"</td><td><span class="ar">قلب</span> 2alb = jantung, <span class="ar">قهوة</span> 2ahwa = kopi</td></tr>
+        <tr><td class="ar">ج</td><td>g seperti "gula"</td><td><span class="ar">جمل</span> gamal = unta</td></tr>
+        <tr><td class="ar">ث</td><td>t atau s</td><td><span class="ar">تلاتة</span> talaata = tiga</td></tr>
+        <tr><td class="ar">ذ</td><td>d atau z</td><td><span class="ar">دهب</span> dahab = emas</td></tr>
+        <tr><td class="ar">ظ</td><td>z atau d</td><td><span class="ar">ضهر</span> dahr = punggung</td></tr>
+        <tr><td>ay / aw</td><td>menjadi ee / oo</td><td><span class="ar">بيت</span> beet (bukan bayt), <span class="ar">يوم</span> yoom</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Tulisan latin</th><th>Huruf</th><th>Cara baca</th></tr></thead><tbody>
+        <tr><td class="key">2</td><td class="ar">ء / ق</td><td>Hamzah: tenggorokan tertutup sebentar</td></tr>
+        <tr><td class="key">3</td><td class="ar">ع</td><td>'Ain: suara dari tengah tenggorokan</td></tr>
+        <tr><td class="key">7</td><td class="ar">ح</td><td>Ha berat: hembusan kuat dari tenggorokan</td></tr>
+        <tr><td class="key">kh</td><td class="ar">خ</td><td>Seperti "kh" di "akhir" (di chat: 5)</td></tr>
+        <tr><td class="key">gh</td><td class="ar">غ</td><td>Seperti "r" Prancis (di chat: 8)</td></tr>
+        <tr><td class="key">aa ee ii oo uu</td><td></td><td>Vokal panjang. e dan o pendek juga sering muncul</td></tr>
+      </tbody></table></div>
+    </div>
+    <h3 style="margin-top:14px">Fusha vs Amiyah: kata yang paling sering beda</h3>
+    <div class="scroll"><table><thead><tr><th>Arti</th><th>Fusha</th><th>Amiyah Mesir</th><th>Latin</th></tr></thead><tbody>
+      <tr><td>apa</td><td class="ar">ماذا</td><td class="ar">إيه</td><td class="lt">eeh</td></tr>
+      <tr><td>di mana</td><td class="ar">أين</td><td class="ar">فين</td><td class="lt">feen</td></tr>
+      <tr><td>bagaimana</td><td class="ar">كيف</td><td class="ar">إزاي</td><td class="lt">ezzaay</td></tr>
+      <tr><td>sekarang</td><td class="ar">الآن</td><td class="ar">دلوقتي</td><td class="lt">delwa2ti</td></tr>
+      <tr><td>saya mau</td><td class="ar">أريد</td><td class="ar">عايز</td><td class="lt">3aayez</td></tr>
+      <tr><td>bagus</td><td class="ar">جيد</td><td class="ar">كويس</td><td class="lt">kwayyes</td></tr>
+      <tr><td>ini</td><td class="ar">هذا</td><td class="ar">ده</td><td class="lt">da</td></tr>
+      <tr><td>tidak ada</td><td class="ar">لا يوجد</td><td class="ar">مفيش</td><td class="lt">mafiish</td></tr>
+      <tr><td>mobil</td><td class="ar">سيارة</td><td class="ar">عربية</td><td class="lt">3arabeyya</td></tr>
+      <tr><td>pergi</td><td class="ar">ذهب</td><td class="ar">راح</td><td class="lt">raa7</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="lesson" id="l2"><h3>2. Kata ganti &amp; kalimat tanpa "adalah"</h3>
+    <p>Amiyah tidak memakai kata "adalah" untuk masa sekarang. Cukup susun: <b>kata ganti + kata benda/sifat</b>. Untuk menidakkan, tambahkan <b>mesh</b>.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">أنا</td><td class="lt">ana</td><td>saya</td></tr>
+        <tr><td class="ar">إنت</td><td class="lt">enta</td><td>kamu (lk)</td></tr>
+        <tr><td class="ar">إنتي</td><td class="lt">enti</td><td>kamu (pr)</td></tr>
+        <tr><td class="ar">هو</td><td class="lt">howwa</td><td>dia (lk)</td></tr>
+        <tr><td class="ar">هي</td><td class="lt">heyya</td><td>dia (pr)</td></tr>
+        <tr><td class="ar">إحنا</td><td class="lt">e7na</td><td>kami / kita</td></tr>
+        <tr><td class="ar">إنتو</td><td class="lt">ento</td><td>kalian</td></tr>
+        <tr><td class="ar">هما</td><td class="lt">homma</td><td>mereka</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">أنا طالب</td><td class="lt">ana taaleb</td><td>Saya mahasiswa.</td></tr>
+        <tr><td class="ar">هي مبسوطة</td><td class="lt">heyya mabsuuta</td><td>Dia (pr) senang.</td></tr>
+        <tr><td class="ar">الأكل حلو</td><td class="lt">el-akl 7elw</td><td>Makanannya enak.</td></tr>
+        <tr><td class="ar">أنا مش تعبان</td><td class="lt">ana mesh ta3baan</td><td>Saya tidak capek.</td></tr>
+        <tr><td class="ar">إحنا من إندونيسيا</td><td class="lt">e7na men endonesya</td><td>Kami dari Indonesia.</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l3"><h3>3. Kata tanya diletakkan di akhir</h3>
+    <p>Berbeda dengan Fusha, kata tanya Mesir biasanya ada di <b>akhir kalimat</b>, persis seperti posisi jawabannya. Pertanyaan ya/tidak cukup dengan nada naik.</p>
+    <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+      <tr><td class="ar">اسمك إيه؟</td><td class="lt">esmak eeh?</td><td>Namamu apa?</td></tr>
+      <tr><td class="ar">إنت رايح فين؟</td><td class="lt">enta raaye7 feen?</td><td>Kamu mau ke mana?</td></tr>
+      <tr><td class="ar">هتيجي إمتى؟</td><td class="lt">hatiigi emta?</td><td>Kamu datang kapan?</td></tr>
+      <tr><td class="ar">ده بكام؟</td><td class="lt">da be-kaam?</td><td>Ini harganya berapa?</td></tr>
+      <tr><td class="ar">مين ده؟</td><td class="lt">meen da?</td><td>Siapa ini?</td></tr>
+      <tr><td class="ar">إنت مصري؟</td><td class="lt">enta masri?</td><td>Kamu orang Mesir? (nada naik)</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="lesson" id="l4"><h3>4. Kepemilikan: akhiran &amp; bitaa3</h3>
+    <p>Tempelkan akhiran pada kata benda. Kata yang berakhiran <b>-a</b> (perempuan) berubah jadi <b>-et</b>: 3arabeyya → 3arabeyyeti (mobilku). Cara kedua yang sangat Mesir: <b>bitaa3</b> "punya".</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">بيتي</td><td class="lt">beeti</td><td>rumahku</td></tr>
+        <tr><td class="ar">بيتك</td><td class="lt">beetak / beetek</td><td>rumahmu (lk / pr)</td></tr>
+        <tr><td class="ar">بيته</td><td class="lt">beeto</td><td>rumahnya (lk)</td></tr>
+        <tr><td class="ar">بيتها</td><td class="lt">betha</td><td>rumahnya (pr)</td></tr>
+        <tr><td class="ar">بيتنا</td><td class="lt">betna</td><td>rumah kami</td></tr>
+        <tr><td class="ar">بيتكو</td><td class="lt">betko</td><td>rumah kalian</td></tr>
+        <tr><td class="ar">بيتهم</td><td class="lt">bethom</td><td>rumah mereka</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">الكتاب بتاعي</td><td class="lt">el-ketaab bitaa3i</td><td>buku punyaku (benda lk)</td></tr>
+        <tr><td class="ar">العربية بتاعتي</td><td class="lt">el-3arabeyya bitaa3ti</td><td>mobil punyaku (benda pr)</td></tr>
+        <tr><td class="ar">الهدوم بتوعي</td><td class="lt">el-heduum bituu3i</td><td>baju-baju punyaku (jamak)</td></tr>
+        <tr><td class="ar">ده بتاع مين؟</td><td class="lt">da bitaa3 meen?</td><td>Ini punya siapa?</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l5"><h3>5. Kata sandang el- &amp; ini/itu</h3>
+    <p><b>el-</b> = "the/-nya". Sebelum huruf syamsiyah (t, d, r, z, s, sh, n, l, dan juga g) huruf l melebur: <b>esh-shams</b> (mataharinya), <b>er-raagel</b> (lelaki itu). Kata tunjuk <b>da / di / dool</b> diletakkan setelah kata benda yang ber-el.</p>
+    <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+      <tr><td class="ar">البيت ده</td><td class="lt">el-beet da</td><td>rumah ini / itu</td></tr>
+      <tr><td class="ar">العربية دي</td><td class="lt">el-3arabeyya di</td><td>mobil ini / itu</td></tr>
+      <tr><td class="ar">الناس دول</td><td class="lt">en-naas dool</td><td>orang-orang ini / itu</td></tr>
+      <tr><td class="ar">ده بيت</td><td class="lt">da beet</td><td>Ini (adalah) rumah.</td></tr>
+      <tr><td class="ar">دي حلوة أوي</td><td class="lt">di 7elwa 2awi</td><td>Ini bagus sekali (benda pr).</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="lesson" id="l6"><h3>6. Laki-laki, perempuan &amp; jamak</h3>
+    <p>Kata sifat mengikuti jenis kata benda: tambah <b>-a</b> untuk perempuan. Jamak ada yang beraturan (<b>-iin</b>, <b>-aat</b>) dan ada yang "patah" (berubah bentuk, harus dihafal). Untuk "dua", tambahkan <b>-een</b>.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Lk</th><th>Pr</th><th>Jamak</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="lt">kebiir</td><td class="lt">kebiira</td><td class="lt">kobaar</td><td>besar</td></tr>
+        <tr><td class="lt">gediid</td><td class="lt">gediida</td><td class="lt">godaad</td><td>baru</td></tr>
+        <tr><td class="lt">mabsuut</td><td class="lt">mabsuuta</td><td class="lt">mabsuutiin</td><td>senang</td></tr>
+        <tr><td class="lt">mohandes</td><td class="lt">mohandesa</td><td class="lt">mohandesiin</td><td>insinyur</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">بيت ← بيوت</td><td class="lt">beet → biyuut</td><td>rumah → rumah-rumah</td></tr>
+        <tr><td class="ar">كتاب ← كتب</td><td class="lt">ketaab → kotob</td><td>buku → buku-buku</td></tr>
+        <tr><td class="ar">عربية ← عربيات</td><td class="lt">3arabeyya → 3arabeyyaat</td><td>mobil → mobil-mobil</td></tr>
+        <tr><td class="ar">كتابين</td><td class="lt">ketabeen</td><td>dua buku</td></tr>
+        <tr><td class="ar">ساعتين</td><td class="lt">sa3teen</td><td>dua jam</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l7"><h3>7. Kata kerja lampau</h3>
+    <p>Bentuk dasar kata kerja adalah lampau untuk "dia (lk)". Tambahkan akhiran untuk orang lain. Pola sama untuk hampir semua kata kerja.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Orang</th><th>Arab</th><th>katab (menulis)</th></tr></thead><tbody>
+        <tr><td>ana</td><td class="ar">كتبت</td><td class="lt">katabt</td></tr>
+        <tr><td>enta</td><td class="ar">كتبت</td><td class="lt">katabt</td></tr>
+        <tr><td>enti</td><td class="ar">كتبتي</td><td class="lt">katabti</td></tr>
+        <tr><td>howwa</td><td class="ar">كتب</td><td class="lt">katab</td></tr>
+        <tr><td>heyya</td><td class="ar">كتبت</td><td class="lt">katabet</td></tr>
+        <tr><td>e7na</td><td class="ar">كتبنا</td><td class="lt">katabna</td></tr>
+        <tr><td>ento</td><td class="ar">كتبتوا</td><td class="lt">katabtu</td></tr>
+        <tr><td>homma</td><td class="ar">كتبوا</td><td class="lt">katabu</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Orang</th><th>Arab</th><th>raa7 (pergi)</th></tr></thead><tbody>
+        <tr><td>ana</td><td class="ar">رحت</td><td class="lt">ro7t</td></tr>
+        <tr><td>enta</td><td class="ar">رحت</td><td class="lt">ro7t</td></tr>
+        <tr><td>enti</td><td class="ar">رحتي</td><td class="lt">ro7ti</td></tr>
+        <tr><td>howwa</td><td class="ar">راح</td><td class="lt">raa7</td></tr>
+        <tr><td>heyya</td><td class="ar">راحت</td><td class="lt">raa7et</td></tr>
+        <tr><td>e7na</td><td class="ar">رحنا</td><td class="lt">ro7na</td></tr>
+        <tr><td>ento</td><td class="ar">رحتوا</td><td class="lt">ro7tu</td></tr>
+        <tr><td>homma</td><td class="ar">راحوا</td><td class="lt">raa7u</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l8"><h3>8. Kata kerja sekarang dengan bi-</h3>
+    <p>Awalan <b>bi-</b> berarti "sedang" atau "biasanya". Tanpa bi- (bentuk dasar) dipakai setelah <b>3aayez</b> (mau), <b>laazem</b> (harus), <b>momken</b> (boleh/bisa): <span class="ar">عايز أكتب</span> 3aayez aktib = saya mau menulis.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Orang</th><th>Arab</th><th>Latin</th></tr></thead><tbody>
+        <tr><td>ana</td><td class="ar">بكتب</td><td class="lt">baktib</td></tr>
+        <tr><td>enta</td><td class="ar">بتكتب</td><td class="lt">betektib</td></tr>
+        <tr><td>enti</td><td class="ar">بتكتبي</td><td class="lt">betketbi</td></tr>
+        <tr><td>howwa</td><td class="ar">بيكتب</td><td class="lt">byektib</td></tr>
+        <tr><td>heyya</td><td class="ar">بتكتب</td><td class="lt">betektib</td></tr>
+        <tr><td>e7na</td><td class="ar">بنكتب</td><td class="lt">benektib</td></tr>
+        <tr><td>ento</td><td class="ar">بتكتبوا</td><td class="lt">betketbu</td></tr>
+        <tr><td>homma</td><td class="ar">بيكتبوا</td><td class="lt">byeketbu</td></tr>
+      </tbody></table></div>
+      <div>
+        <div class="tip"><b>Partisip untuk gerak &amp; keadaan.</b> Untuk "sedang pergi/datang/tinggal/tahu", orang Mesir memakai bentuk partisip, bukan bi-: <span class="ar">أنا رايح</span> ana raaye7 (saya sedang/akan pergi), <span class="ar">أنا جاي</span> ana gaay (saya datang), <span class="ar">أنا عارف</span> ana 3aaref (saya tahu), <span class="ar">أنا ساكن</span> ana saaken (saya tinggal).</div>
+        <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+          <tr><td class="ar">بشرب شاي كل يوم</td><td class="lt">bashrab shaay koll yoom</td><td>Saya minum teh setiap hari.</td></tr>
+          <tr><td class="ar">بتعمل إيه؟</td><td class="lt">bete3mel eeh?</td><td>Kamu sedang apa?</td></tr>
+          <tr><td class="ar">لازم أروح</td><td class="lt">laazem aruu7</td><td>Saya harus pergi.</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l9"><h3>9. Masa depan (ha-) &amp; kalimat perintah</h3>
+    <p>Ganti <b>bi-</b> dengan <b>ha-</b> untuk "akan". Perintah dibentuk dari bentuk dasar tanpa awalan orang.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Orang</th><th>Arab</th><th>Latin</th></tr></thead><tbody>
+        <tr><td>ana</td><td class="ar">هكتب</td><td class="lt">haktib</td></tr>
+        <tr><td>enta / heyya</td><td class="ar">هتكتب</td><td class="lt">hatektib</td></tr>
+        <tr><td>enti</td><td class="ar">هتكتبي</td><td class="lt">hatketbi</td></tr>
+        <tr><td>howwa</td><td class="ar">هيكتب</td><td class="lt">hayektib</td></tr>
+        <tr><td>e7na</td><td class="ar">هنكتب</td><td class="lt">hanektib</td></tr>
+        <tr><td>ento</td><td class="ar">هتكتبوا</td><td class="lt">hatketbu</td></tr>
+        <tr><td>homma</td><td class="ar">هيكتبوا</td><td class="lt">hayketbu</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">اكتب / اكتبي / اكتبوا</td><td class="lt">ektib / ektebi / ektebu</td><td>Tulislah! (lk / pr / jamak)</td></tr>
+        <tr><td class="ar">روح / روحي / روحوا</td><td class="lt">ruu7 / ruu7i / ruu7u</td><td>Pergilah!</td></tr>
+        <tr><td class="ar">تعالى / تعالي</td><td class="lt">ta3aala / ta3aali</td><td>Kemarilah! (lk / pr)</td></tr>
+        <tr><td class="ar">ما تكتبش</td><td class="lt">matektebsh</td><td>Jangan tulis!</td></tr>
+        <tr><td class="ar">ما تقلقش</td><td class="lt">mate2la2sh</td><td>Jangan khawatir!</td></tr>
+        <tr><td class="ar">هسافر بكرة</td><td class="lt">hasaafer bokra</td><td>Saya akan berangkat besok.</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l10"><h3>10. Kalimat negatif: ma…sh &amp; mesh</h3>
+    <p>Kata kerja diapit <b>ma-</b> … <b>-sh</b>. Kata benda, kata sifat, partisip, dan masa depan memakai <b>mesh</b>.</p>
+    <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+      <tr><td class="ar">ما كتبتش</td><td class="lt">makatabtesh</td><td>Saya tidak (sudah) menulis.</td></tr>
+      <tr><td class="ar">ما بكتبش</td><td class="lt">mabaktebsh</td><td>Saya tidak menulis (biasanya).</td></tr>
+      <tr><td class="ar">ما عنديش</td><td class="lt">ma3andiish</td><td>Saya tidak punya.</td></tr>
+      <tr><td class="ar">مفيش</td><td class="lt">mafiish</td><td>Tidak ada.</td></tr>
+      <tr><td class="ar">مش عايز</td><td class="lt">mesh 3aayez</td><td>Saya tidak mau.</td></tr>
+      <tr><td class="ar">مش هروح</td><td class="lt">mesh haruu7</td><td>Saya tidak akan pergi.</td></tr>
+      <tr><td class="ar">مش غالي</td><td class="lt">mesh ghaali</td><td>Tidak mahal.</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="lesson" id="l11"><h3>11. Punya, ada, mau, harus, bisa</h3>
+    <p>"Punya" bukan kata kerja: <b>3and</b> (pada) + akhiran. "Ada" = <b>fii</b>, "tidak ada" = <b>mafiish</b>. "Membawa (bersamaku)" = <b>ma3aaya</b>.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">عندي</td><td class="lt">3andi</td><td>saya punya</td></tr>
+        <tr><td class="ar">عندك</td><td class="lt">3andak / 3andek</td><td>kamu punya (lk / pr)</td></tr>
+        <tr><td class="ar">عنده</td><td class="lt">3ando</td><td>dia (lk) punya</td></tr>
+        <tr><td class="ar">عندها</td><td class="lt">3andaha</td><td>dia (pr) punya</td></tr>
+        <tr><td class="ar">عندنا</td><td class="lt">3andena</td><td>kami punya</td></tr>
+        <tr><td class="ar">عندكو</td><td class="lt">3andoko</td><td>kalian punya</td></tr>
+        <tr><td class="ar">عندهم</td><td class="lt">3andohom</td><td>mereka punya</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">فيه مية؟</td><td class="lt">fii mayya?</td><td>Ada air?</td></tr>
+        <tr><td class="ar">معاك فلوس؟</td><td class="lt">ma3aak feluus?</td><td>Kamu bawa uang?</td></tr>
+        <tr><td class="ar">عايز أشتري ده</td><td class="lt">3aayez ashteri da</td><td>Saya mau beli ini.</td></tr>
+        <tr><td class="ar">لازم نمشي</td><td class="lt">laazem nemshi</td><td>Kita harus pergi.</td></tr>
+        <tr><td class="ar">ممكن أقعد هنا؟</td><td class="lt">momken a23od hena?</td><td>Boleh saya duduk di sini?</td></tr>
+        <tr><td class="ar">مقدرش</td><td class="lt">ma2darsh</td><td>Saya tidak bisa.</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <article class="lesson" id="l12"><h3>12. Angka, harga &amp; jam</h3>
+    <p>Angka 3–10 memakai bentuk pendek + kata benda jamak: <b>talat kotob</b> (tiga buku). Angka 11 ke atas + kata benda tunggal: <b>7edaashar ketaab</b>. Satuan disebut sebelum puluhan: 25 = <b>khamsa we 3eshriin</b>.</p>
+    <div class="cols">
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>
+        <tr><td class="ar">تلات كتب</td><td class="lt">talat kotob</td><td>tiga buku</td></tr>
+        <tr><td class="ar">خمس ساعات</td><td class="lt">khamas saa3aat</td><td>lima jam</td></tr>
+        <tr><td class="ar">خمسة وعشرين جنيه</td><td class="lt">khamsa we 3eshriin geneeh</td><td>25 pound</td></tr>
+        <tr><td class="ar">ميت جنيه</td><td class="lt">meet geneeh</td><td>100 pound</td></tr>
+        <tr><td class="ar">ربع جنيه</td><td class="lt">rob3 geneeh</td><td>25 piaster</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Arab</th><th>Latin</th><th>Jam</th></tr></thead><tbody>
+        <tr><td class="ar">الساعة كام؟</td><td class="lt">es-saa3a kaam?</td><td>Jam berapa?</td></tr>
+        <tr><td class="ar">الساعة اتنين ونص</td><td class="lt">es-saa3a etneen we noss</td><td>2.30</td></tr>
+        <tr><td class="ar">تلاتة وربع</td><td class="lt">talaata we rob3</td><td>3.15</td></tr>
+        <tr><td class="ar">أربعة إلا ربع</td><td class="lt">arba3a ella rob3</td><td>3.45</td></tr>
+        <tr><td class="ar">خمسة وتلت</td><td class="lt">khamsa we telt</td><td>5.20</td></tr>
+        <tr><td class="ar">سبعة الصبح</td><td class="lt">sab3a es-sob7</td><td>7 pagi</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+</section>
+
+<!-- LATIHAN -->
+<section id="v-latihan" class="view">
+  <h2>Latihan sampai hafal</h2>
+  <p class="lead">Kartu hafalan menandai kata yang sudah Anda kuasai. Kuis memakai gambar, tulisan Arab, atau kata Indonesia.</p>
+  <div class="prac">
+    <div class="panel">
+      <h3>Kartu hafalan</h3>
+      <div class="ctl">
+        <select id="fcat" aria-label="Kategori kartu"></select>
+        <select id="fmode" aria-label="Arah kartu">
+          <option value="ar">Arab → Indonesia</option>
+          <option value="id">Indonesia + gambar → Arab</option>
+          <option value="pic">Gambar saja → Arab</option>
+        </select>
+        <label class="ck"><input type="checkbox" id="fnew"> Hanya yang belum hafal</label>
+      </div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Balik kartu"></div>
+      <div class="row" style="margin-top:12px">
+        <span class="cnt" id="fcnt"></span>
+        <button class="ib" id="fsay" aria-label="Dengar"></button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="fno">Belum hafal</button>
+        <button class="btn pri" id="fyes">Sudah hafal</button>
+      </div>
+      <p class="small">Tombol: spasi = balik kartu, 1 = belum, 2 = hafal.</p>
+    </div>
+    <div class="panel">
+      <h3>Kuis</h3>
+      <div class="ctl">
+        <select id="qcat" aria-label="Kategori kuis"></select>
+        <select id="qmode" aria-label="Jenis kuis">
+          <option value="pic">Tebak dari gambar</option>
+          <option value="ar">Arab → Indonesia</option>
+          <option value="id">Indonesia → Arab</option>
+        </select>
+      </div>
+      <div class="q" id="qq"></div>
+      <div class="opts" id="qo"></div>
+      <div class="row"><div class="score"><span>Benar <b id="qs">0</b></span><span>dari <b id="qt">0</b></span><span>beruntun <b id="qk">0</b></span></div>
+      <button class="btn pri" id="qn" style="margin-left:auto">Soal berikutnya</button></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <div class="row" style="justify-content:space-between"><div><h3>Kemajuan hafalan</h3><p class="small">Tersimpan di browser ini.</p></div><div><span class="total" id="ptot">0</span> <span id="pof"></span></div></div>
+    <div class="bars" id="bars"></div>
+    <button class="btn" id="preset" style="margin-top:14px">Atur ulang hafalan</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Tulisan latin memakai gaya Franco Mesir: 2 = hamzah/ق, 3 = ع, 7 = ح. Suara dibacakan dari tulisan Arab, jadi ikuti tulisan latin untuk logat Mesir (misalnya ق dibaca hamzah). Nomor darurat Mesir: polisi 122, ambulans 123, pemadam kebakaran 180.</div></footer>
+
+<dialog id="dlg" aria-label="Detail kata"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.AMIYAH || {cats:[],frasa:[],dialog:[]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = {
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('amiyah.' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('amiyah.' + k, JSON.stringify(v)); } catch(e){} }
+};
+let known = new Set(store.get('known', [])), favs = new Set(store.get('fav', [])), mine = store.get('mine', []);
+const saveSets = () => { store.set('known', [...known]); store.set('fav', [...favs]); };
+
+/* ---------- normalisasi & data ---------- */
+const AR = /[ً-ٰٟـ]/g;
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(AR,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/['’`ʼ]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const sq = s => norm(s).replace(/[\s]/g,'').replace(/(.)\1+/g,'$1');
+const isAr = s => /[؀-ۿ]/.test(s);
+const isEmoji = s => /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(s);
+const east = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const CAT = {}; D.cats.forEach(c => CAT[c.id] = c);
+CAT.mine = {id:'mine', n:'Kata saya', pic:1, w:[]};
+let W = [], BYID = {};
+function mk(cat, i, a, l, p, n, id){
+  const I = norm(i), A = norm(a).replace(/\s/g,'');
+  return {id, cat, i, a, l, p:p||'', n:n||'', I,
+    alts: I.split(/\s*[\/,()]\s*/).map(x=>x.trim()).filter(Boolean),
+    L: sq(l), Ls: l.split('/').map(sq), A, As: a.split('/').map(x=>norm(x).replace(/\s/g,''))};
+}
+function build(){
+  W = [];
+  D.cats.forEach(c => c.w.forEach(x => W.push(mk(c.id, x[0], x[1], x[2], x[3], x[4], c.id + ':' + x[2]))));
+  mine.forEach(m => W.push(mk('mine', m.i, m.a, m.l, m.p, m.n, 'mine:' + m.t)));
+  BYID = {}; W.forEach(w => BYID[w.id] = w);
+}
+build();
+const P = []; D.frasa.forEach(s => s.p.forEach(x => P.push({s:s.n, a:x[0], l:x[1], i:x[2], n:x[3]||'', I:norm(x[2]+' '+(x[3]||'')), L:sq(x[1]), A:norm(x[0]).replace(/\s/g,'')})));
+
+function score(w, qn, qs, qa){
+  let s = 0;
+  if (w.alts.includes(qn)) s = w.alts[0] === qn ? 105 : 100;
+  else if (w.alts.some(a => a.startsWith(qn))) s = 80;
+  else if ((' ' + w.I).includes(' ' + qn)) s = 60;
+  else if (qn.length > 2 && w.I.includes(qn)) s = 40;
+  if (qs.length >= 2){
+    if (w.Ls.includes(qs)) s = Math.max(s, 90);
+    else if (w.Ls.some(x => x.startsWith(qs))) s = Math.max(s, 62);
+    else if (qs.length >= 3 && w.L.includes(qs)) s = Math.max(s, 35);
+  }
+  if (qa && isAr(qa)){
+    if (w.As.includes(qa)) s = Math.max(s, 100);
+    else if (w.A.startsWith(qa)) s = Math.max(s, 75);
+    else if (w.A.includes(qa)) s = Math.max(s, 50);
+  }
+  return s;
+}
+function stems(q){
+  const out = new Set(); let b = q;
+  for (const suf of ['nya','lah','kan','an','i']) if (b.endsWith(suf) && b.length - suf.length >= 3){ out.add(b.slice(0, -suf.length)); }
+  for (const x of [b, ...out]) for (const pre of ['meng','meny','mem','men','me','ber','be','di','ter','ke','se','pe']) if (x.startsWith(pre) && x.length - pre.length >= 3) out.add(x.slice(pre.length));
+  out.delete(q); return [...out];
+}
+function search(q){
+  const qn = norm(q), qs = sq(q), qa = qn.replace(/\s/g,'');
+  if (!qn) return [];
+  let r = W.map(w => [score(w, qn, qs, qa), w]).filter(x => x[0] > 0);
+  if (!r.length && !isAr(qn)){
+    for (const st of stems(qn)){ const sqs = sq(st); W.forEach(w => { const s = score(w, st, sqs, ''); if (s) r.push([s * .8, w]); }); }
+  }
+  const seen = new Set();
+  return r.sort((a, b) => b[0] - a[0]).filter(x => !seen.has(x[1].id) && seen.add(x[1].id)).map(x => x[1]);
+}
+function searchP(q){
+  const qn = norm(q), qs = sq(q), qa = qn.replace(/\s/g,'');
+  if (qn.length < 2) return [];
+  return P.filter(p => p.I.includes(qn) || (qs.length >= 3 && p.L.includes(qs)) || (isAr(qa) && p.A.includes(qa))).slice(0, 12);
+}
+
+/* ---------- suara ---------- */
+let T = null, S = null, SIMG = false;
+try { window.claude?.use?.('tts').then(t => { T = t; }).catch(()=>{}); } catch(e){}
+try { window.claude?.use?.('sample').then(async s => { S = s; if (s){ try { SIMG = !!(await s.limits())?.images; } catch(e){} } refreshAI(); renderFoto(); }).catch(()=>{}); } catch(e){}
+const toastEl = $('#toast'); let tt;
+function toast(m){ toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+const sayText = a => String(a).replace(/\s*\/\s*/g, '، ').replace(/\.\.\./g, '').replace(/[←]/g, '، ');
+function browserSay(lines){
+  const ss = window.speechSynthesis;
+  if (!ss){ toast('Perangkat ini belum punya suara bahasa Arab.'); return; }
+  const vs = ss.getVoices(); const v = vs.find(v => /^ar[-_]EG/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang));
+  if (!v && vs.length){ toast('Suara bahasa Arab tidak tersedia di perangkat ini.'); return; }
+  ss.cancel();
+  lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v; u.rate = .85; ss.speak(u); });
+}
+function speak(text){
+  const t = sayText(text);
+  if (T){
+    T.speak(t, {language:'ar-EG', rate:.9}).catch(e => {
+      const c = e && e.code;
+      if (c === 'viewer_stopped') return;
+      if (c === 'rate_limited' || c === 'busy'){ toast('Suara sedang sibuk, coba lagi sebentar.'); return; }
+      if (c === 'not_granted') T = null;
+      browserSay([t]);
+    });
+  } else browserSay([t]);
+}
+function speakDialog(lines){
+  if (T){
+    T.speak(lines.map((x, k) => ({text:sayText(x[1]), voice: k % 2 ? 'airy' : 'rounded', language:'ar-EG'}))).catch(e => {
+      if (e && e.code === 'viewer_stopped') return; if (e && e.code === 'not_granted') T = null; browserSay(lines.map(x => sayText(x[1])));
+    });
+  } else browserSay(lines.map(x => sayText(x[1])));
+}
+
+/* ---------- tampilan kartu ---------- */
+function pic(w){
+  const p = w.p;
+  if (!p) return `<span class="pl ar">${esc(w.a.split('/')[0].trim().charAt(0))}</span>`;
+  if (/^[\d.]+$/.test(p)){ const v = p.length > 4 ? Number(p).toLocaleString('id-ID') : p; return `<span class="num">${esc(v)}</span><span class="east">${esc(east(p))}</span>`; }
+  if (!isEmoji(p)) return `<span class="txt">${esc(p)}</span>`;
+  return esc(p);
+}
+const card = w => `<article class="card" data-id="${esc(w.id)}" tabindex="0">
+  <div class="pic" aria-hidden="true">${pic(w)}</div>
+  <div class="ar" lang="ar">${esc(w.a)}</div><div class="lt">${esc(w.l)}</div><div class="id">${esc(w.i)}</div>
+  <div class="act"><button class="ib" data-say="${esc(w.a)}" aria-label="Dengar ${esc(w.i)}">${ico.spk}</button>
+  <button class="ib${favs.has(w.id) ? ' on' : ''}" data-fav="${esc(w.id)}" aria-label="Simpan ${esc(w.i)}" aria-pressed="${favs.has(w.id)}">${ico.star}</button>
+  ${known.has(w.id) ? '<span class="ok">hafal</span>' : ''}</div></article>`;
+const phr = p => `<div class="pr"><div class="ar" lang="ar">${esc(p.a)}</div><div class="lt">${esc(p.l)}</div>
+  <button class="ib" data-say="${esc(p.a)}" aria-label="Dengar">${ico.spk}</button><div class="id">${esc(p.i)}</div>${p.n ? `<div class="nt">${esc(p.n)}</div>` : ''}</div>`;
+
+/* ---------- KAMUS ---------- */
+let cat = store.get('cat', 'all');
+const qEl = $('#q');
+function catList(){
+  const cs = [{id:'all', n:'Semua', c:W.length}];
+  if (favs.size) cs.push({id:'fav', n:'Disimpan', c:favs.size});
+  if (mine.length) cs.push({id:'mine', n:'Kata saya', c:mine.length});
+  D.cats.forEach(c => cs.push({id:c.id, n:c.n, c:c.w.length}));
+  return cs;
+}
+function renderCats(){
+  if (cat === 'fav' && !favs.size || cat === 'mine' && !mine.length || (cat !== 'all' && cat !== 'fav' && !CAT[cat])) cat = 'all';
+  $('#cats').innerHTML = catList().map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id === cat && !qEl.value.trim()}">${esc(c.n)}<small>${c.c}</small></button>`).join('');
+}
+function renderDict(){
+  const q = qEl.value.trim(); renderCats(); refreshAI();
+  const res = $('#res'), cnt = $('#count'), rf = $('#resf');
+  if (q){
+    const r = search(q), ps = searchP(q);
+    cnt.textContent = r.length ? `${r.length} kata cocok dengan “${q}”` : `Belum ada kata “${q}” di kamus.` + (S ? ' Coba terjemahkan dengan AI di atas.' : '');
+    res.innerHTML = `<div class="grid">${r.slice(0, 120).map(card).join('')}</div>`;
+    rf.innerHTML = ps.length ? `<div class="grp"><h3>Frasa yang memuat “${esc(q)}”</h3></div><div class="ph">${ps.map(phr).join('')}</div>` : '';
+    return;
+  }
+  rf.innerHTML = '';
+  if (cat === 'all'){
+    cnt.textContent = `${W.length} kata dalam ${D.cats.length} kategori. Ketuk kartu untuk detail.`;
+    const groups = (mine.length ? [CAT.mine] : []).concat(D.cats);
+    res.innerHTML = groups.map(c => { const ws = W.filter(w => w.cat === c.id); return `<div class="grp"><h3>${esc(c.n)}</h3><span>${ws.length} kata</span></div><div class="grid">${ws.map(card).join('')}</div>`; }).join('');
+  } else {
+    const ws = cat === 'fav' ? W.filter(w => favs.has(w.id)) : W.filter(w => w.cat === cat);
+    cnt.textContent = `${ws.length} kata`;
+    res.innerHTML = `<div class="grid">${ws.map(card).join('')}</div>`;
+  }
+}
+let deb; qEl.addEventListener('input', () => { clearTimeout(deb); $('#aires').innerHTML = ''; deb = setTimeout(renderDict, 140); });
+$('#sf').addEventListener('submit', e => { e.preventDefault(); renderDict(); });
+
+/* ---------- AI: terjemah ---------- */
+const FR = 'Tulisan latin memakai gaya Franco Mesir: 2 = hamzah (termasuk ق yang dibaca hamzah), 3 = ع, 7 = ح, kh = خ, gh = غ, sh = ش, g = ج, vokal panjang ditulis ganda (aa, ee, ii, oo, uu), vokal pendek e dan o seperti ucapan Kairo.';
+async function askJSON(prompt, opts){
+  if (!S) throw {code:'none'};
+  if (typeof S.json === 'function') return await S.json(prompt, opts);
+  const r = await S(prompt, opts); const m = String(r.text || '').match(/\{[\s\S]*\}/); if (!m) throw {code:'parse'}; return JSON.parse(m[0]);
+}
+const aiErr = e => e && e.code === 'not_granted' ? 'Akses AI dimatikan untuk halaman ini.' : e && e.code === 'rate_limited' ? 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.' : 'AI belum bisa menjawab. Coba lagi.';
+function refreshAI(){
+  const q = qEl.value.trim(), box = $('#aibox');
+  if (!S || !q){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="ai"><p>Ingin terjemahan kalimat atau kata yang belum ada? Tanya Claude: <b>“${esc(q)}”</b> dalam Amiyah Mesir.</p><button class="btn pri" id="aigo">Terjemahkan dengan AI</button></div>`;
+}
+function exHTML(list){
+  return (Array.isArray(list) ? list : []).map(x => `<div class="ex"><div class="row"><div style="flex:1"><div class="ar" lang="ar">${esc(x.arab)}</div><div class="lt" style="color:var(--tq);font-weight:700">${esc(x.latin)}</div><div>${esc(x.indo)}</div></div><button class="ib" data-say="${esc(x.arab)}" aria-label="Dengar">${ico.spk}</button></div></div>`).join('');
+}
+let lastAI = null;
+async function translateAI(q){
+  const out = $('#aires');
+  out.innerHTML = `<div class="aires"><span class="spin"></span> Claude sedang menerjemahkan “${esc(q)}”…</div>`;
+  const prompt = `Kamu guru bahasa Arab Amiyah Mesir (dialek Kairo) untuk penutur Bahasa Indonesia.
+Masukan dari murid: """${q}"""
+Jika masukan berbahasa Indonesia (kata atau kalimat), terjemahkan ke Amiyah Mesir sehari-hari yang alami (BUKAN Fusha). Jika masukan berupa bahasa Arab atau tulisan latin Arab, jelaskan artinya dalam Bahasa Indonesia dan beri bentuk Amiyah-nya.
+${FR}
+Jika bentuk berbeda untuk lawan bicara laki-laki/perempuan, tulis keduanya dipisah " / ".
+Balas HANYA JSON tanpa teks lain:
+{"arab":"tulisan Arab Amiyah","latin":"tulisan latin","indo":"arti dalam Bahasa Indonesia","emoji":"satu emoji yang menggambarkan, atau kosong","catatan":"catatan singkat Bahasa Indonesia: bentuk laki-laki/perempuan/jamak, beda dengan Fusha, kapan dipakai","contoh":[{"arab":"...","latin":"...","indo":"..."},{"arab":"...","latin":"...","indo":"..."}]}`;
+  try {
+    const v = await askJSON(prompt, {modelTier:'default'});
+    lastAI = {i: String(v.indo || q), a: String(v.arab || ''), l: String(v.latin || ''), p: isEmoji(String(v.emoji || '')) ? String(v.emoji) : '', n: String(v.catatan || '')};
+    out.innerHTML = `<div class="aires"><p class="small">Jawaban Claude (AI), periksa ulang bila ragu.</p><div class="row">
+      <div class="pic" aria-hidden="true">${pic({p:lastAI.p, a:lastAI.a || '؟'})}</div>
+      <div style="flex:1 1 220px"><div class="ar" lang="ar">${esc(lastAI.a)}</div><div style="color:var(--tq);font-weight:800;font-size:18px">${esc(lastAI.l)}</div><div style="font-weight:700">${esc(lastAI.i)}</div></div>
+      <button class="ib" data-say="${esc(lastAI.a)}" aria-label="Dengar">${ico.spk}</button></div>
+      ${lastAI.n ? `<p class="small" style="margin-top:8px">${esc(lastAI.n)}</p>` : ''}${exHTML(v.contoh)}
+      <div class="row" style="margin-top:12px"><button class="btn" data-addai="1">Tambah ke “Kata saya”</button></div></div>`;
+  } catch(e){ out.innerHTML = `<div class="aires"><p class="err">${esc(aiErr(e))}</p></div>`; if (e && e.code === 'not_granted'){ S = null; refreshAI(); } }
+}
+function addMine(w){
+  if (!w || !w.a) return;
+  mine.push({t: Date.now() + Math.floor(Math.random() * 1000), i: w.i, a: w.a, l: w.l, p: w.p || '', n: w.n || ''});
+  store.set('mine', mine); build(); fillSelects(); toast('Ditambahkan ke “Kata saya”.');
+}
+
+/* ---------- detail ---------- */
+const dlg = $('#dlg'); let cur = null;
+function openWord(id){
+  const w = BYID[id]; if (!w) return; cur = w;
+  dlg.innerHTML = `<div class="dhead"><button class="ib x" data-close aria-label="Tutup">${ico.x}</button><div class="pic" aria-hidden="true">${pic(w)}</div></div>
+  <div class="dbody"><div class="ar" lang="ar">${esc(w.a)}</div><div class="lt">${esc(w.l)}</div><div class="id">${esc(w.i)}</div>
+  <p class="small">${esc((CAT[w.cat] || {}).n || '')}</p>
+  ${w.n ? `<div class="nt">${esc(w.n)}</div>` : ''}
+  <div class="row"><button class="btn pri" data-say="${esc(w.a)}">${ico.spk} Dengar</button>
+  <button class="btn" data-fav="${esc(w.id)}">${favs.has(w.id) ? 'Hapus simpanan' : 'Simpan'}</button>
+  <button class="btn" data-known="${esc(w.id)}">${known.has(w.id) ? 'Tandai belum hafal' : 'Tandai hafal'}</button>
+  ${w.cat === 'mine' ? `<button class="btn" data-delmine="${esc(w.id)}">Hapus dari kamus saya</button>` : ''}
+  ${S ? `<button class="btn" data-ex="1">Contoh kalimat (AI)</button>` : ''}</div>
+  <div id="dai"></div></div>`;
+  if (!dlg.open) { try { dlg.showModal(); } catch(e){ dlg.setAttribute('open',''); } }
+}
+async function examples(w){
+  const box = $('#dai'); box.innerHTML = `<p><span class="spin"></span> Membuat contoh kalimat…</p>`;
+  try {
+    const v = await askJSON(`Kamu guru Amiyah Mesir (dialek Kairo) untuk orang Indonesia. Buat 3 contoh kalimat sehari-hari yang alami memakai kata "${w.a}" (${w.l}) yang berarti "${w.i}". ${FR}
+Balas HANYA JSON: {"contoh":[{"arab":"...","latin":"...","indo":"..."}],"tips":"satu tips singkat Bahasa Indonesia tentang pemakaian kata ini"}`, {modelTier:'quick'});
+    box.innerHTML = exHTML(v.contoh) + (v.tips ? `<p class="small" style="margin-top:8px">${esc(v.tips)}</p>` : '') + `<p class="small">Dibuat oleh Claude (AI).</p>`;
+  } catch(e){ box.innerHTML = `<p class="err">${esc(aiErr(e))}</p>`; }
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- FRASA ---------- */
+function renderFrasa(){
+  const secs = D.frasa.map((s, k) => ({id:'f' + k, n:s.n})).concat(D.dialog.map((d, k) => ({id:'d' + k, n:'Dialog: ' + d.n})));
+  $('#fnav').innerHTML = secs.map(s => `<a href="#" data-jump="${s.id}">${esc(s.n)}</a>`).join('');
+  $('#flist').innerHTML = D.frasa.map((s, k) => `<div class="grp" id="f${k}"><h3>${esc(s.n)}</h3><span>${s.p.length} frasa</span></div><div class="ph">${s.p.map(x => phr({a:x[0], l:x[1], i:x[2], n:x[3]})).join('')}</div>`).join('')
+    + D.dialog.map((d, k) => `<div class="grp" id="d${k}"><h3>Dialog: ${esc(d.n)}</h3><button class="btn" data-dlg="${k}">${ico.spk} Dengar seluruh dialog</button></div>
+    <div class="dlg">${d.l.map(x => `<div class="ln"><span class="who">${esc(x[0])}</span><div><div class="ar" lang="ar">${esc(x[1])}</div><div class="lt">${esc(x[2])}</div><div class="id">${esc(x[3])}</div></div><button class="ib" data-say="${esc(x[1])}" aria-label="Dengar">${ico.spk}</button></div>`).join('')}</div>`).join('');
+}
+
+/* ---------- TATA BAHASA nav ---------- */
+$('#lnav').innerHTML = [...document.querySelectorAll('.lesson')].map(l => `<a href="#" data-jump="${l.id}">${esc(l.querySelector('h3').textContent.replace(/^\d+\.\s*/, ''))}</a>`).join('');
+
+/* ---------- LATIHAN ---------- */
+function fillSelects(){
+  const opts = `<option value="all">Semua kategori</option>` + (mine.length ? `<option value="mine">Kata saya</option>` : '') + D.cats.map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('');
+  const fv = $('#fcat').value || store.get('fcat', 'makanan'), qv = $('#qcat').value || store.get('qcat', 'all');
+  $('#fcat').innerHTML = opts; $('#qcat').innerHTML = opts;
+  $('#fcat').value = [...$('#fcat').options].some(o => o.value === fv) ? fv : 'all';
+  $('#qcat').value = [...$('#qcat').options].some(o => o.value === qv) ? qv : 'all';
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fc = {deck:[], i:0, flip:false};
+function newDeck(){
+  const c = $('#fcat').value, m = $('#fmode').value, onlyNew = $('#fnew').checked;
+  store.set('fcat', c); store.set('fmode', m);
+  let ws = W.filter(w => c === 'all' || w.cat === c);
+  if (m === 'pic') ws = ws.filter(w => w.p);
+  if (onlyNew) ws = ws.filter(w => !known.has(w.id));
+  fc.deck = shuffle(ws.slice()); fc.i = 0; fc.flip = false; drawCard();
+}
+function drawCard(){
+  const el = $('#flash'), w = fc.deck[fc.i], m = $('#fmode').value;
+  $('#fsay').innerHTML = ico.spk;
+  if (!w){ el.innerHTML = `<div class="id">Semua kartu selesai</div><div class="hint">Ganti kategori atau matikan “Hanya yang belum hafal”.</div>`; $('#fcnt').textContent = ''; return; }
+  $('#fcnt').textContent = `Kartu ${fc.i + 1} dari ${fc.deck.length}`;
+  const P_ = `<div class="pic" aria-hidden="true">${pic(w)}</div>`, A_ = `<div class="ar" lang="ar">${esc(w.a)}</div><div class="lt">${esc(w.l)}</div>`, I_ = `<div class="id">${esc(w.i)}</div>`;
+  const front = m === 'ar' ? A_ : m === 'id' ? P_ + I_ : P_;
+  const back = m === 'ar' ? A_ + P_ + I_ : m === 'id' ? P_ + I_ + A_ : P_ + A_ + I_;
+  el.innerHTML = (fc.flip ? back : front) + (fc.flip ? (w.n ? `<div class="hint">${esc(w.n)}</div>` : '') : `<div class="hint">Ketuk kartu untuk melihat jawaban</div>`);
+}
+function nextCard(ok){
+  const w = fc.deck[fc.i]; if (!w) return;
+  if (ok) known.add(w.id); else known.delete(w.id);
+  saveSets(); fc.i++; fc.flip = false; drawCard(); renderProgress();
+}
+$('#flash').addEventListener('click', () => { fc.flip = !fc.flip; drawCard(); });
+$('#fyes').addEventListener('click', () => nextCard(true));
+$('#fno').addEventListener('click', () => nextCard(false));
+$('#fsay').addEventListener('click', () => { const w = fc.deck[fc.i]; if (w) speak(w.a); });
+['#fcat', '#fmode', '#fnew'].forEach(s => $(s).addEventListener('change', newDeck));
+
+const qz = {cur:null, opts:[], done:false, s:0, t:0, k:0};
+function newQ(){
+  const c = $('#qcat').value, m = $('#qmode').value; store.set('qcat', c); store.set('qmode', m);
+  let pool = W.filter(w => c === 'all' || w.cat === c);
+  if (m === 'pic') pool = pool.filter(w => w.p && (CAT[w.cat] || {}).pic && isEmoji(w.p));
+  if (pool.length < 4){ pool = W.filter(w => m !== 'pic' || (w.p && isEmoji(w.p) && (CAT[w.cat] || {}).pic)); }
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const same = shuffle(pool.filter(w => w.cat === target.cat && w.id !== target.id));
+  const others = shuffle(pool.filter(w => w.cat !== target.cat));
+  const opts = [target];
+  for (const w of same.concat(others)){
+    if (opts.length >= 4) break;
+    if (opts.some(o => o.i === w.i || o.a === w.a || (m === 'pic' && o.p === w.p))) continue;
+    opts.push(w);
+  }
+  qz.cur = target; qz.opts = shuffle(opts); qz.done = false;
+  const q = $('#qq');
+  q.innerHTML = m === 'pic' ? `<div class="pic" aria-hidden="true">${pic(target)}</div><div class="small">Apa bahasa Arab Mesirnya?</div>`
+    : m === 'ar' ? `<div class="ar" lang="ar">${esc(target.a)}</div><div class="lt" style="color:var(--tq);font-weight:700">${esc(target.l)}</div><div class="small">Apa artinya?</div>`
+    : `<div class="big">${esc(target.i)}</div><div class="small">Pilih bahasa Arab Mesirnya</div>`;
+  $('#qo').innerHTML = qz.opts.map((o, k) => `<button class="opt" data-opt="${k}">${m === 'ar' ? `<b>${esc(o.i)}</b>` : `<span class="ar" lang="ar">${esc(o.a)}</span><small>${esc(o.l)}</small>`}</button>`).join('');
+}
+function answer(k){
+  if (qz.done) return; qz.done = true;
+  const o = qz.opts[k], ok = o === qz.cur; qz.t++;
+  if (ok){ qz.s++; qz.k++; } else qz.k = 0;
+  document.querySelectorAll('#qo .opt').forEach((b, j) => { if (qz.opts[j] === qz.cur) b.classList.add('good'); else if (j === k) b.classList.add('bad'); });
+  $('#qs').textContent = qz.s; $('#qt').textContent = qz.t; $('#qk').textContent = qz.k;
+  const w = qz.cur, q = $('#qq');
+  q.insertAdjacentHTML('beforeend', `<div class="row" style="justify-content:center;margin-top:6px"><b class="${ok ? '' : 'err'}">${ok ? 'Benar!' : 'Belum tepat.'}</b> <span class="ar" lang="ar">${esc(w.a)}</span> <span style="color:var(--tq);font-weight:700">${esc(w.l)}</span> = <b>${esc(w.i)}</b><button class="ib" data-say="${esc(w.a)}" aria-label="Dengar">${ico.spk}</button></div>`);
+}
+$('#qo').addEventListener('click', e => { const b = e.target.closest('[data-opt]'); if (b) answer(+b.dataset.opt); });
+$('#qn').addEventListener('click', newQ);
+['#qcat', '#qmode'].forEach(s => $(s).addEventListener('change', newQ));
+
+function renderProgress(){
+  const tot = W.filter(w => w.cat !== 'mine').length, kn = W.filter(w => known.has(w.id)).length;
+  $('#ptot').textContent = kn; $('#pof').textContent = `dari ${tot} kata sudah hafal`;
+  $('#bars').innerHTML = D.cats.map(c => { const ws = W.filter(w => w.cat === c.id), k = ws.filter(w => known.has(w.id)).length;
+    return `<div class="bar"><span>${esc(c.n)}</span><i><b style="width:${(k / ws.length * 100).toFixed(1)}%"></b></i><span>${k}/${ws.length}</span></div>`; }).join('');
+}
+let resetArm = false;
+$('#preset').addEventListener('click', e => {
+  if (!resetArm){ resetArm = true; e.target.textContent = 'Yakin? Klik sekali lagi untuk menghapus'; setTimeout(() => { resetArm = false; e.target.textContent = 'Atur ulang hafalan'; }, 4000); return; }
+  known.clear(); saveSets(); resetArm = false; e.target.textContent = 'Atur ulang hafalan'; renderProgress(); newDeck(); toast('Hafalan diatur ulang.');
+});
+
+/* ---------- FOTO ---------- */
+function renderFoto(){
+  const out = $('#fout');
+  if (out.dataset.busy || out.dataset.res) return;
+  if (S && SIMG){
+    $('#flead').textContent = 'Unggah atau tempel foto benda, makanan, papan jalan, atau menu. Claude mengenali isinya lalu memberi nama Amiyah Mesir, cara baca, dan contoh kalimat. Tulisan Arab di foto juga diterjemahkan.';
+    out.innerHTML = `<div class="tip"><b>Siap mengenali foto.</b> Coba foto makanan di meja, isi dapur, papan nama toko, atau menu restoran. Hasilnya muncul di sini.</div>`;
+  } else out.innerHTML = `<div class="tip"><b>Pengenal foto berjalan di perangkat Anda.</b> Foto tidak diunggah ke mana pun. Pertama kali dipakai, aplikasi memuat model pengenal gambar (sekitar 15 MB), sesudahnya lebih cepat. Paling akurat untuk satu benda per foto.</div>
+    <div class="tip">Tanpa foto? Buka <a href="#kamus">Kamus</a>: setiap kata punya gambar, atau main <a href="#latihan">kuis tebak gambar</a>.</div>`;
+}
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const sc = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * sc); cv.height = Math.round(img.naturalHeight * sc);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    return await new Promise(ok => cv.toBlob(b => ok(b || file), 'image/jpeg', .85));
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+}
+let fotoItems = [];
+/* Pengenal foto di perangkat (MobileNet). Label ImageNet -> kata kamus. */
+const IMAP = [
+ [/hotdog|hot dog|cheeseburger|burrito/, 'makanan:sandawetsh'], [/french loaf|bagel|pretzel/, 'makanan:3eesh'], [/ice cream|ice lolly/, 'makanan:ays kriim'],
+ [/chocolate sauce/, 'makanan:shokolaata'], [/consomme|hot pot/, 'makanan:shorba'], [/carbonara/, 'makanan:makarona'], [/trifle/, 'makanan:keeka'],
+ [/honeycomb/, 'makanan:3asal'], [/mashed potato/, 'sayur:bataates'], [/espresso/, 'minuman:2ahwa'], [/teapot/, 'minuman:shaay'],
+ [/banana/, 'buah:mooz'], [/\borange\b/, 'buah:borto2aan'], [/lemon/, 'buah:lamuun'], [/granny smith/, 'buah:toffaa7'], [/strawberry/, 'buah:farawla'],
+ [/pineapple/, 'buah:ananaas'], [/pomegranate/, 'buah:rommaan'], [/\bfig\b/, 'buah:tiin'],
+ [/cucumber/, 'sayur:khiyaar'], [/zucchini|courgette/, 'sayur:koosa'], [/bell pepper/, 'sayur:felfel'], [/mushroom|agaric|bolete|gyromitra|stinkhorn|earthstar|hen-of-the-woods/, 'sayur:mashruum'],
+ [/\bcorn\b|\bear, spike/, 'sayur:dora'], [/broccoli|cauliflower|head cabbage|artichoke|cardoon|squash/, 'sayur:khodaar'],
+ [/tabby|tiger cat|persian cat|siamese cat|egyptian cat/, 'hewan:2otta'],
+ [/\bhen\b|\bcock\b/, 'hewan:farkha'], [/arabian camel|dromedary/, 'hewan:gamal'], [/sorrel/, 'hewan:7osaan'], [/\box\b|water buffalo/, 'hewan:ba2ara'],
+ [/\bram\b|bighorn/, 'hewan:kharuuf'], [/goldfish|tench|\beel\b|rock beauty|anemone fish|lionfish|puffer|sturgeon|\bgar\b|barracouta|coho/, 'hewan:samaka'],
+ [/\blion\b/, 'hewan:asad'], [/snake|python|boa constrictor|cobra|viper|rattlesnake|mamba|sidewinder|diamondback/, 'hewan:te3baan'],
+ [/crocodile|alligator/, 'hewan:temsaa7'], [/macaque|baboon|monkey|langur|gibbon|chimpanzee|orangutan|gorilla|capuchin|marmoset|\btiti\b|guenon|patas|colobus|howler|siamang/, 'hewan:2erd'],
+ [/\bhare\b|rabbit|angora/, 'hewan:arnab'], [/\bdrake\b|merganser/, 'hewan:batta'], [/\bfly\b/, 'hewan:dobbaana'], [/cockroach/, 'hewan:sorsaar'],
+ [/\bant\b/, 'hewan:namla'], [/elephant|tusker/, 'hewan:fiil'], [/scorpion/, 'hewan:3a2raba'],
+ [/\bdog\b|terrier|retriever|spaniel|hound|shepherd|poodle|chihuahua|\bpug\b|collie|beagle|husky|malamute|dalmatian|pomeranian|corgi|boxer|bulldog|mastiff|great dane|schnauzer|setter|pointer|sheepdog|pinscher|maltese|shih-tzu|papillon|basenji|samoyed|\bchow\b|keeshond|leonberg|newfoundland|pekinese|labrador|saint bernard|rottweiler|doberman|weimaraner|vizsla|whippet|greyhound|saluki|borzoi|basset|griffon|kelpie|komondor|kuvasz|briard|malinois|groenendael|schipperke|lhasa/, 'hewan:kalb'],
+ [/goldfinch|house finch|junco|indigo bunting|robin|bulbul|\bjay\b|magpie|chickadee|water ouzel|\bkite\b|bald eagle|vulture|owl|ostrich|brambling|lorikeet|macaw|toucan|hummingbird|bee eater|hornbill|jacamar|lory|cockatoo/, 'hewan:3asfuura'],
+ [/water bottle|wine bottle|beer bottle|pop bottle|pill bottle|water jug/, 'rumah:ezaaza'], [/coffee mug|\bcup\b/, 'rumah:fengaan'], [/\bplate\b/, 'rumah:taba2'],
+ [/wooden spoon|ladle/, 'rumah:ma3la2a'], [/cleaver/, 'rumah:sekkiina'], [/\bdesk\b|dining table/, 'rumah:tarabeeza'], [/folding chair|rocking chair|barber chair|throne/, 'rumah:korsi'],
+ [/studio couch/, 'rumah:kanaba'], [/four-poster|quilt|\bcrib\b|cradle/, 'rumah:seriir'], [/wardrobe|chiffonier|china cabinet|medicine chest/, 'rumah:dolaab'],
+ [/refrigerator/, 'rumah:tallaaga'], [/television|\bmonitor\b|\bscreen\b/, 'rumah:telefezyoon'], [/laptop|notebook|desktop computer/, 'rumah:laptop'],
+ [/cellular telephone|ipod|dial telephone|pay-phone/, 'rumah:mobaayl'], [/table lamp|lampshade|spotlight/, 'rumah:lamba'], [/electric fan/, 'rumah:marwa7a'],
+ [/umbrella/, 'rumah:shamseyya'], [/sunglass|spectacles/, 'rumah:naddaara'], [/wallet/, 'rumah:ma7faza'], [/backpack|mailbag|\bpurse\b/, 'rumah:shanta'],
+ [/plastic bag/, 'belanja:kiis'], [/book jacket|comic book|binder/, 'rumah:ketaab'], [/ballpoint|fountain pen|quill/, 'rumah:2alam'],
+ [/digital watch|analog clock|wall clock|stopwatch|digital clock/, 'rumah:saa3a'], [/toothbrush/, 'rumah:forshet senaan'], [/soap dispenser/, 'rumah:sabuun'],
+ [/bath towel|paper towel/, 'rumah:fuuta'], [/ashcan|trash can/, 'rumah:zebaala'], [/sliding door/, 'rumah:baab'], [/window shade|window screen/, 'rumah:shebbaak'],
+ [/envelope/, 'rumah:gawaab'], [/carton|\bcrate\b|packet/, 'rumah:3elba'],
+ [/jersey|t-shirt/, 'pakaian:tishirt'], [/\bjean\b/, 'pakaian:bantaloon'], [/sweatshirt|cardigan|trench coat|fur coat|lab coat/, 'pakaian:jaket'],
+ [/running shoe|loafer|cowboy boot|\bclog\b/, 'pakaian:gazma'], [/sandal/, 'pakaian:shebsheb'], [/\bsock\b/, 'pakaian:sharaab'],
+ [/cowboy hat|sombrero|bonnet/, 'pakaian:kaab'], [/windsor tie|bow tie/, 'pakaian:karavatta'], [/abaya|cloak|poncho/, 'pakaian:gallabeyya'],
+ [/\bgown\b|overskirt|hoopskirt|miniskirt/, 'pakaian:fostaan'], [/\bstole\b|feather boa/, 'pakaian:kofeyya'],
+ [/taxicab|\bcab\b/, 'transport:taksi'], [/school bus|trolleybus/, 'transport:otobiis'], [/minibus/, 'transport:mikrobaas'],
+ [/passenger car|streetcar|electric locomotive|steam locomotive|bullet train|freight car/, 'transport:2atr'], [/airliner|warplane|airship/, 'transport:tayyaara'],
+ [/canoe|speedboat|\byawl\b|catamaran|trimaran|schooner|gondola|fireboat|lifeboat|container ship|\bliner\b/, 'transport:markeb'],
+ [/mountain bike|bicycle-built-for-two|tricycle/, 'transport:3agala'], [/moped|motor scooter/, 'transport:motosikl'], [/traffic light/, 'transport:eshaara'],
+ [/sports car|convertible|\bjeep\b|limousine|minivan|\bracer\b|beach wagon|station wagon|police van|pickup|ambulance|go-kart|model t|recreational vehicle|car wheel|grille|trailer truck|garbage truck|fire engine|tow truck|moving van/, 'transport:3arabeyya'],
+ [/mosque/, 'tempat:gaame3'], [/church|monastery|bell cote/, 'tempat:keniisa'], [/bakery/, 'tempat:forn'], [/restaurant/, 'tempat:mat3am'],
+ [/grocery store|toyshop|shoe shop|bookshop|tobacco shop|confectionery|butcher shop/, 'tempat:ma7all'], [/seashore|sandbar|promontory/, 'tempat:shatt'],
+ [/breakwater|coral reef/, 'tempat:ba7r'], [/\balp\b|volcano|cliff/, 'alam:gabal'], [/suspension bridge|steel arch bridge|viaduct/, 'tempat:kobri'],
+ [/gas pump/, 'tempat:banziina'], [/barbershop/, 'profesi:7allaa2'], [/cinema|home theater/, 'tempat:sinema'], [/mailbox/, 'tempat:bosta'], [/daisy/, 'alam:warda']
+];
+let MODEL = null;
+const loadScript = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error('script')); document.head.appendChild(sc); });
+function getModel(step){
+  if (!MODEL) MODEL = (async () => {
+    if (!window.tf){ step('Memuat mesin pengenal gambar (sekali saja)…'); await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js'); }
+    if (!window.mobilenet) await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js');
+    step('Memuat model gambar (sekitar 15 MB, sekali saja)…');
+    return await window.mobilenet.load({version:2, alpha:1.0});
+  })().catch(e => { MODEL = null; throw e; });
+  return MODEL;
+}
+async function localRecognize(file, out){
+  const step = m => { out.innerHTML = `<div class="aires"><span class="spin"></span> ${esc(m)}</div>`; };
+  step('Menyiapkan pengenal gambar…');
+  const model = await getModel(step);
+  step('Mengenali foto…');
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = $('#prev').src; });
+  const preds = await model.classify(img, 5);
+  const hits = [], seen = new Set();
+  preds.forEach(p => { const lab = p.className.toLowerCase(); const m = IMAP.find(r => r[0].test(lab)); if (m && BYID[m[1]] && !seen.has(m[1]) && (!hits.length || p.probability >= .12)){ seen.add(m[1]); hits.push({w:BYID[m[1]], pr:p.probability, lab:p.className}); } });
+  const top = preds[0];
+  out.dataset.res = '1';
+  if (!hits.length){
+    out.innerHTML = `<div class="tip"><b>Belum dikenali.</b> Tebakan mesin: <i>${esc(top ? top.className.split(',')[0] : '-')}</i>, tetapi kata itu belum ada di kamus. Coba foto lebih dekat dengan satu benda saja, atau cari kata Indonesianya di <a href="#kamus">Kamus</a>.</div>`;
+    return;
+  }
+  const best = hits[0];
+  out.innerHTML = `<p style="font-weight:700;font-size:18px">${hits.length > 1 ? 'Kemungkinan besar ini:' : 'Ini:'}</p>
+    <div class="grid">${hits.map(h => card(h.w)).join('')}</div>
+    <p class="small" style="margin-top:10px">Yakin ${Math.round(best.pr * 100)}% untuk tebakan pertama. Ketuk kartu untuk detail, ketuk speaker untuk mendengar. Dikenali di perangkat Anda, foto tidak diunggah.</p>`;
+}
+async function handleFile(file){
+  if (!file || !/^image\//.test(file.type)){ toast('Pilih file gambar (JPG, PNG, WebP).'); return; }
+  const prev = $('#prev'); prev.src = URL.createObjectURL(file); prev.hidden = false;
+  const out = $('#fout');
+  if (!S || !SIMG){
+    out.dataset.busy = '1'; delete out.dataset.res;
+    try { await localRecognize(file, out); }
+    catch(e){ out.innerHTML = `<div class="tip"><b>Pengenal gambar gagal dimuat.</b> Periksa koneksi internet lalu coba lagi. Sementara itu, cari benda tersebut di <a href="#kamus">Kamus</a> lewat gambarnya.</div>`; }
+    delete out.dataset.busy; return;
+  }
+  out.dataset.busy = '1';
+  out.innerHTML = `<div class="aires"><span class="spin"></span> Claude sedang melihat foto Anda…</div>`;
+  try {
+    const blob = await shrink(file);
+    const v = await askJSON(`Kamu guru bahasa Arab Amiyah Mesir (dialek Kairo) untuk penutur Bahasa Indonesia. Lihat foto ini.
+1) Sebutkan benda atau hal utama yang terlihat (maksimal 6, yang paling menonjol dulu). Untuk masing-masing beri nama dalam Amiyah Mesir sehari-hari (BUKAN Fusha).
+2) Jika ada tulisan Arab di foto (papan, menu, kemasan), salin dan terjemahkan.
+3) Buat satu kalimat sederhana Amiyah tentang foto ini.
+${FR}
+Balas HANYA JSON tanpa teks lain:
+{"ringkas":"satu kalimat Bahasa Indonesia tentang isi foto","benda":[{"indo":"nama Indonesia","arab":"tulisan Arab Amiyah","latin":"tulisan latin","emoji":"satu emoji atau kosong","catatan":"jamak / bentuk lain, singkat"}],"teks":[{"asli":"tulisan Arab di foto","latin":"cara baca","indo":"arti"}],"kalimat":{"arab":"...","latin":"...","indo":"..."}}`, {images:[blob], modelTier:'default'});
+    const items = Array.isArray(v.benda) ? v.benda : [];
+    fotoItems = items.map(x => ({i:String(x.indo || ''), a:String(x.arab || ''), l:String(x.latin || ''), p: isEmoji(String(x.emoji || '')) ? String(x.emoji) : '', n:String(x.catatan || '')}));
+    const texts = Array.isArray(v.teks) ? v.teks.filter(x => x && x.asli) : [];
+    const k = v.kalimat && v.kalimat.arab ? v.kalimat : null;
+    out.dataset.res = '1';
+    out.innerHTML = `${v.ringkas ? `<p style="font-weight:700;font-size:18px">${esc(v.ringkas)}</p>` : ''}
+      <div class="found">${fotoItems.map((x, j) => { const hit = search(x.i)[0]; return `<div class="fi"><div class="ar" lang="ar">${x.p ? esc(x.p) + ' ' : ''}${esc(x.a)}</div><div class="lt">${esc(x.l)}</div>
+        <div class="act"><button class="ib" data-say="${esc(x.a)}" aria-label="Dengar">${ico.spk}</button><button class="ib" data-addfoto="${j}" aria-label="Tambah ke Kata saya">${ico.star}</button></div>
+        <div><b>${esc(x.i)}</b>${x.n ? ` <span class="small">· ${esc(x.n)}</span>` : ''}</div>
+        ${hit && norm(hit.i).split(/\s*\/\s*/).includes(norm(x.i)) ? `<div><a href="#" data-open="${esc(hit.id)}" class="small">Lihat di kamus: ${esc(hit.a)}</a></div>` : ''}</div>`; }).join('')}</div>
+      ${texts.length ? `<h3 style="margin-top:18px">Tulisan di foto</h3>${exHTML(texts.map(t => ({arab:t.asli, latin:t.latin, indo:t.indo})))}` : ''}
+      ${k ? `<h3 style="margin-top:18px">Contoh kalimat</h3>${exHTML([k])}` : ''}
+      <p class="small" style="margin-top:12px">Dikenali oleh Claude (AI). Bintang = simpan ke “Kata saya”.</p>`;
+  } catch(e){ out.innerHTML = `<div class="aires"><p class="err">${esc(aiErr(e))}</p></div>`; }
+  delete out.dataset.busy;
+}
+const drop = $('#drop');
+$('#file').addEventListener('change', e => { handleFile(e.target.files[0]); e.target.value = ''; });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); handleFile(e.dataTransfer.files[0]); });
+document.addEventListener('paste', e => {
+  const f = [...(e.clipboardData?.files || [])].find(f => /^image\//.test(f.type));
+  if (f){ e.preventDefault(); if (location.hash !== '#foto') location.hash = '#foto'; handleFile(f); }
+});
+
+/* ---------- klik global ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const say = t.closest('[data-say]'); if (say){ e.stopPropagation(); speak(say.dataset.say); return; }
+  const fav = t.closest('[data-fav]');
+  if (fav){ const id = fav.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); saveSets();
+    document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => { if (b.classList.contains('ib')){ b.classList.toggle('on', favs.has(id)); b.setAttribute('aria-pressed', favs.has(id)); } else b.textContent = favs.has(id) ? 'Hapus simpanan' : 'Simpan'; });
+    toast(favs.has(id) ? 'Disimpan.' : 'Dihapus dari simpanan.'); renderCats(); return; }
+  const kn = t.closest('[data-known]');
+  if (kn){ const id = kn.dataset.known; known.has(id) ? known.delete(id) : known.add(id); saveSets(); kn.textContent = known.has(id) ? 'Tandai belum hafal' : 'Tandai hafal'; renderProgress(); return; }
+  if (t.closest('[data-close]')){ dlg.close(); return; }
+  if (t.closest('[data-ex]') && cur){ examples(cur); return; }
+  const dm = t.closest('[data-delmine]');
+  if (dm){ const tm = dm.dataset.delmine.slice(5); mine = mine.filter(m => String(m.t) !== tm); store.set('mine', mine); favs.delete(dm.dataset.delmine); known.delete(dm.dataset.delmine); saveSets(); build(); fillSelects(); dlg.close(); renderDict(); toast('Dihapus dari kamus saya.'); return; }
+  if (t.closest('[data-addai]')){ addMine(lastAI); t.closest('[data-addai]').disabled = true; renderCats(); return; }
+  const af = t.closest('[data-addfoto]'); if (af){ addMine(fotoItems[+af.dataset.addfoto]); af.disabled = true; af.classList.add('on'); return; }
+  const op = t.closest('[data-open]'); if (op){ e.preventDefault(); openWord(op.dataset.open); return; }
+  const jp = t.closest('[data-jump]'); if (jp){ e.preventDefault(); document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+  const dg = t.closest('[data-dlg]'); if (dg){ speakDialog(D.dialog[+dg.dataset.dlg].l); return; }
+  if (t.closest('#aigo')){ translateAI(qEl.value.trim()); return; }
+  const ch = t.closest('[data-cat]'); if (ch){ cat = ch.dataset.cat; store.set('cat', cat); qEl.value = ''; $('#aires').innerHTML = ''; renderDict(); return; }
+  const td = t.closest('td.ar, .lesson span.ar'); if (td){ speak(td.textContent); return; }
+  const c = t.closest('.card'); if (c && !t.closest('button')){ openWord(c.dataset.id); }
+});
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'select' || tag === 'textarea';
+  if (e.key === 'Enter' && e.target.classList?.contains('card')){ openWord(e.target.dataset.id); return; }
+  if (e.key === '/' && !typing && location.hash !== '#latihan'){ e.preventDefault(); if (location.hash !== '#kamus' && location.hash) location.hash = '#kamus'; qEl.focus(); return; }
+  if (location.hash === '#latihan' && !typing && !dlg.open){
+    if (e.key === ' ' && (e.target === document.body || e.target.id === 'flash')){ e.preventDefault(); fc.flip = !fc.flip; drawCard(); }
+    else if (e.key === '1') nextCard(false);
+    else if (e.key === '2') nextCard(true);
+  }
+});
+
+/* ---------- rute ---------- */
+const VIEWS = ['kamus', 'foto', 'frasa', 'tata-bahasa', 'latihan'];
+function route(){
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'kamus';
+  VIEWS.forEach(x => document.getElementById('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'foto') renderFoto();
+  if (VIEWS.includes(h)) window.scrollTo({top: 0});
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- mulai ---------- */
+fillSelects();
+$('#fmode').value = store.get('fmode', 'ar'); $('#qmode').value = store.get('qmode', 'pic');
+renderDict(); renderFrasa(); newDeck(); newQ(); renderProgress(); route();
+if (window.speechSynthesis) try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
+}
+</script>
+</body>
+</html>
